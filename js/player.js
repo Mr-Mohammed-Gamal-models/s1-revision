@@ -43,6 +43,8 @@
     }
   })();
 
+  function en(s){ s = s||''; return s.toLowerCase().replace(/(^|[\s\-\/&])([a-z])/g, function(m,a,b){ return a+b.toUpperCase(); }); }
+
   var el = {
     stage: document.getElementById('stage'),
     counter: document.getElementById('counter'),
@@ -57,9 +59,9 @@
     en: document.getElementById('stEn'),
     back: document.getElementById('back')
   };
-  el.title.textContent = D.ar || '';
-  el.en.textContent = D.en || '';
-  document.title = (D.ar||'') + ' — Mr. Mohammed Gamal';
+  el.title.textContent = en(D.en);
+  el.en.textContent = D.ar || '';
+  document.title = (en(D.en)||'') + ' — Mr. Mohammed Gamal';
 
   function answeredCount(){
     var c=0; for(var k in mine){ if(mine[k] && mine[k].a) c++; } return c;
@@ -236,7 +238,8 @@
     el.stage.innerHTML =
       '<div class="finish">'+
         '<div class="ring"><b>'+ar(pct)+'٪</b></div>'+
-        '<h2>'+(done>=total? 'خلّصت المحطة' : 'المحطة لسه')+'</h2>'+
+        '<h2>'+(done>=total? 'Station Complete' : 'Station Incomplete')+'</h2>'+
+        '<div class="h2ar">'+(done>=total? 'خلّصت المحطة' : 'المحطة لسه')+'</div>'+
         '<p>جاوبت '+ar(done)+' من '+ar(total)+' سؤال، و'+ar(ok)+' صح.</p>'+
         '<a href="index.html">'+(nx&&done>=total? 'كمّل للمحطة اللي بعدها':'ارجع للخريطة')+'</a>'+
         (done>=total? '<div style="margin-top:10px"><a href="'+ (nx? nx+'.html':'index.html') +'" style="background:none;border:1px solid rgba(120,130,220,.4);color:#DDE2FF">'+(nx? 'المحطة اللي بعدها ←':'الخريطة')+'</a></div>':'')+

@@ -145,7 +145,8 @@
     el.stage.innerHTML =
       '<div class="finish" style="text-align:right;padding:18px 14px">'+
         '<div class="head" style="padding:0 0 10px"><div class="k">FINAL EXAM · TERM 1</div>'+
-        '<h1 style="font-family:\'Noto Kufi Arabic\',sans-serif;font-size:24px;line-height:1.4;margin-top:6px">امتحان كامل <em style="font-style:normal;color:#C6FF4F">٣٠ درجة</em></h1>'+
+        '<h1 style="font-family:inherit;font-weight:800;font-size:24px;line-height:1.25;margin-top:6px">Full Exam <em style="font-style:normal;color:#C6FF4F">· 30 Marks</em></h1>'+
+        '<div class="h2ar">امتحان كامل ٣٠ درجة</div>'+
         '<p style="font-size:11px;color:#8B90B8;line-height:1.8;margin-top:8px">امتحان تجريبي على شكل ورقة ٢٠٢٧: ٨ مفردات وتراكيب، ٧ قراءة، ٤ ترجمة، ٣ قصة، ٨ كتابة. الوقت '+ar(MIN)+' دقيقة، والامتحان الحقيقي ساعتين ونص.</p></div>'+
         '<table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:11.5px;margin:8px 0 4px">'+
           '<tr style="color:#7C82AC;font-size:9px"><th style="text-align:right;font-weight:700;padding-bottom:4px">القسم</th><th style="text-align:left;font-weight:700">SECTION</th><th style="width:44px;font-weight:700;text-align:center">درجة</th></tr>'+
@@ -181,11 +182,12 @@
     var pct = Math.round(tot/totalMarks*100);
     var html = '<div class="finish">'+
       '<div class="ring"><b style="direction:ltr">'+ar(tot)+' / '+ar(totalMarks)+'</b></div>'+
-      '<h2>خلصت الامتحان</h2>'+
+      '<h2>Exam Finished</h2>'+
+      '<div class="h2ar">خلصت الامتحان</div>'+
       '<p>الاختيارات: '+ar(auto)+' من '+ar(autoMax)+' · الباقي بتحسبه بنفسك من الإجابات النموذجية تحت.</p>'+
       '<p style="margin-top:6px">'+ar(pct)+'٪ من الدرجة الكاملة</p></div>';
 
-    html += '<div class="ptitle"><b>الإجابات النموذجية</b><span>·</span>MODEL ANSWERS</div>';
+    html += '<div class="ptitle"><b>Model Answers</b><span>·</span>الإجابات النموذجية</div>';
     units.forEach(function(u){
       var a = st.answers[u.n] || {};
       var want = ANS[u.n];

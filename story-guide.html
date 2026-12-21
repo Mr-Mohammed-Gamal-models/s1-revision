@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08081C">
-<title>القصة — Mr. Mohammed Gamal</title>
+<title>Story Guide — Mr. Mohammed Gamal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
@@ -33,8 +33,8 @@
   .bar{display:flex;align-items:center;gap:10px;padding:12px 14px 0}
   .back{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;
     font-size:15px;color:#C9CEEF;background:rgba(255,255,255,.03)}
-  .bar .ttl b{display:block;font-size:15px;font-weight:800;line-height:1.2}
-  .bar .ttl span{display:block;font-size:8.5px;letter-spacing:1.6px;color:var(--cyan);font-weight:700;margin-top:2px}
+  .bar .ttl b{display:block;font-size:15.5px;font-weight:800;line-height:1.25;letter-spacing:.2px}
+  .bar .ttl span{display:block;font-size:9.5px;letter-spacing:0;color:#8B90B8;font-weight:600;margin-top:2px}
   .bar .cnt{display:none}
 
   .name{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
@@ -49,7 +49,9 @@
   .srch input::placeholder{color:#6E739B}
   .chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 11px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto;font-size:11px;font-weight:700;padding:7px 12px;border-radius:99px;
+  .chip i{display:block;font-style:normal;font-size:8.5px;font-weight:600;color:#8B90B8;margin-top:1px;letter-spacing:0}
+  .chip.on i{color:#7FD9D4}
+  .chip{flex:0 0 auto;font-size:11px;font-weight:700;padding:7px 12px;border-radius:99px;text-align:center;line-height:1.3;
     border:1px solid var(--line);color:#B9BFE2;background:rgba(255,255,255,.03);white-space:nowrap}
   .chip.on{background:rgba(43,232,224,.16);border-color:rgba(43,232,224,.6);color:#9DF6F2}
 
@@ -79,15 +81,15 @@
   <div class="name">Mr. Mohammed Gamal</div>
   <header class="bar">
     <a class="back" href="index.html" aria-label="رجوع للخريطة">→</a>
-    <div class="ttl"><b>القصة</b><span>THE OLD MAN AND THE SEA</span></div>
+    <div class="ttl"><b>Story Guide</b><span>ملخص القصة والشخصيات</span></div>
     <div class="cnt"></div>
   </header>
 
   <div class="srch" style="padding-bottom:2px">
     <div class="chips" id="tabs" style="padding-bottom:12px">
-      <button class="chip on" data-t="sum">الملخص</button>
-      <button class="chip" data-t="chars">الشخصيات</button>
-      <button class="chip" data-t="voc">كلمات القصة</button>
+      <button class="chip on" data-t="sum">Summary<i>الملخص</i></button>
+      <button class="chip" data-t="chars">Characters<i>الشخصيات</i></button>
+      <button class="chip" data-t="voc">Story Words<i>كلمات القصة</i></button>
     </div>
   </div>
   <div class="wrap">

@@ -30,8 +30,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border:1px solid var(--cardb);background:rgba(255,255,255,.04);color:#C9CEEF;font-size:15px;line-height:1}
 .back:active{background:rgba(255,255,255,.10)}
 .ttl{display:flex;flex-direction:column;gap:2px;min-width:0;margin-right:auto}
-.ttl b{font-family:'Noto Kufi Arabic','Cairo',sans-serif;font-weight:800;font-size:15px;line-height:1.2}
-.ttl span{font-size:8px;letter-spacing:1.6px;color:var(--cyan);font-weight:700}
+.ttl b{font-family:inherit;font-weight:800;font-size:15.5px;line-height:1.25;letter-spacing:.2px}
+.ttl span{font-size:10px;letter-spacing:0;color:#8B90B8;font-weight:600;line-height:1.5;margin-top:1px}
 .counter{flex:0 0 auto;direction:ltr;font-size:10.5px;color:#B9BFE2;font-variant-numeric:tabular-nums;
   background:rgba(255,255,255,.05);border:1px solid var(--cardb);padding:5px 9px;border-radius:8px}
 .prog{height:3px;background:rgba(255,255,255,.07)}
@@ -101,7 +101,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .passage.collapsed .wc{display:none}
 .ptog{display:block;width:100%;margin-top:10px;padding:9px;border-radius:10px;font-size:11px;font-weight:700;
   color:#9DF6F2;background:rgba(43,232,224,.09);border:1px solid rgba(43,232,224,.35)}
-.ptitle{display:flex;align-items:center;gap:8px;margin:16px 2px 9px;font-size:10px;letter-spacing:1px;color:#7C82AC}
+.ptitle{display:flex;align-items:center;gap:8px;margin:16px 2px 9px;font-size:9.5px;letter-spacing:0;color:#8B90B8}
 .ptitle b{color:#DDE2FF;letter-spacing:0;font-size:11px}
 
 /* ---------- bottom nav ---------- */
@@ -137,7 +137,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:radial-gradient(circle at 50% 40%,rgba(198,255,79,.22),transparent 70%);
   border:2px solid rgba(198,255,79,.55);box-shadow:0 0 40px -6px rgba(198,255,79,.45)}
 .finish .ring b{font-size:26px;font-family:'Noto Kufi Arabic',sans-serif}
-.finish h2{font-family:'Noto Kufi Arabic','Cairo',sans-serif;font-size:19px;margin-bottom:8px}
+.finish h2{font-family:inherit;font-weight:800;font-size:19px;margin-bottom:4px;line-height:1.3}
+.h2ar{font-size:10px;color:#8B90B8;font-weight:600;letter-spacing:0;margin-bottom:8px}
+.sheet .in h3 i{display:block;font-style:normal;font-size:9.5px;color:#8B90B8;margin-top:3px;letter-spacing:0;font-weight:600}
 .finish p{font-size:11.5px;color:var(--mut);line-height:1.8}
 .finish a{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:12px;text-decoration:none;
   background:linear-gradient(135deg,var(--cyan),var(--lime));color:#04121A;font-weight:800;font-size:12.5px}
@@ -158,7 +160,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .reflink svg{width:13px;height:13px;flex:0 0 13px;fill:none;stroke:#FFE9B0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .reflink i{font-style:normal;margin-inline-start:auto;font-size:9.5px;color:#B79F63}
 .refchips{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 14px 0}
-.refchips a{text-align:center;font-size:11px;font-weight:700;padding:8px 6px;border-radius:11px;
+.refchips a{text-align:center;font-size:11.5px;font-weight:700;padding:8px 6px;border-radius:11px;
   border:1px solid rgba(255,201,60,.32);background:rgba(255,201,60,.07);color:#FFE9B0;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 .refchips a.on{background:rgba(255,201,60,.22);border-color:rgba(255,201,60,.7);color:#FFF6DA}
