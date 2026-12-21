@@ -238,8 +238,8 @@
     el.stage.innerHTML =
       '<div class="finish">'+
         '<div class="ring"><b>'+ar(pct)+'٪</b></div>'+
-        '<h2>'+(done>=total? 'Station Complete' : 'Station Incomplete')+'</h2>'+
-        '<div class="h2ar">'+(done>=total? 'خلّصت المحطة' : 'المحطة لسه')+'</div>'+
+        '<div class="hrow mid"><h2>'+(done>=total? 'Station Complete' : 'Station Incomplete')+'</h2>'+
+        '<div class="h2ar">'+(done>=total? 'خلّصت المحطة' : 'المحطة لسه')+'</div></div>'+
         '<p>جاوبت '+ar(done)+' من '+ar(total)+' سؤال، و'+ar(ok)+' صح.</p>'+
         '<a href="index.html">'+(nx&&done>=total? 'كمّل للمحطة اللي بعدها':'ارجع للخريطة')+'</a>'+
         (done>=total? '<div style="margin-top:10px"><a href="'+ (nx? nx+'.html':'index.html') +'" style="background:none;border:1px solid rgba(120,130,220,.4);color:#DDE2FF">'+(nx? 'المحطة اللي بعدها ←':'الخريطة')+'</a></div>':'')+

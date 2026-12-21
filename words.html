@@ -33,8 +33,9 @@
   .bar{display:flex;align-items:center;gap:10px;padding:12px 14px 0}
   .back{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;
     font-size:15px;color:#C9CEEF;background:rgba(255,255,255,.03)}
-  .bar .ttl b{display:block;font-size:15.5px;font-weight:800;line-height:1.25;letter-spacing:.2px}
-  .bar .ttl span{display:block;font-size:9.5px;letter-spacing:0;color:#8B90B8;font-weight:600;margin-top:2px}
+  .bar .ttl{display:flex;flex-direction:row-reverse;align-items:baseline;gap:7px;min-width:0;margin-right:auto}
+  .bar .ttl b{font-size:15.5px;font-weight:800;line-height:1.25;letter-spacing:.2px;white-space:nowrap}
+  .bar .ttl span{font-size:9.5px;letter-spacing:0;color:#8B90B8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .bar .cnt{display:none}
 
   .name{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
@@ -55,9 +56,9 @@
 
   .wrap{padding:0 14px}
   .unit{margin-top:18px}
-  .unit h2{font-family:'Noto Kufi Arabic',sans-serif;font-size:15px;font-weight:800;display:flex;align-items:baseline;gap:8px}
-  .unit h2 span{font-size:10px;letter-spacing:0;color:#8B90B8;font-weight:600}
-  .unit h2 em{margin-inline-start:auto;font-style:normal;font-size:9.5px;color:var(--mut)}
+  .unit h2{font-family:'Noto Kufi Arabic',sans-serif;font-size:15px;font-weight:800;display:flex;align-items:baseline;gap:8px;direction:ltr}
+  .unit h2 span{font-size:10px;letter-spacing:0;color:#8B90B8;font-weight:600;direction:rtl}
+  .unit h2 em{margin-left:auto;font-style:normal;font-size:9.5px;color:var(--mut);direction:rtl}
   .rows{margin-top:9px;border:1px solid rgba(120,130,220,.22);border-radius:14px;overflow:hidden}
   .row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid rgba(120,130,220,.16)}
   .row:first-child{border-top:0}
