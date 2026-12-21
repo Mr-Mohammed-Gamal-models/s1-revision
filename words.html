@@ -66,6 +66,11 @@
   .row .en i{font-style:normal;font-size:8.5px;color:#7C82AC;margin-inline-start:4px;letter-spacing:.4px}
   .row .ar{font-size:12.5px;color:#D8DCFF;flex:1;line-height:1.45}
   .empty{text-align:center;color:var(--mut);font-size:12px;padding:34px 10px;display:none}
+  .refchips{display:flex;gap:7px;overflow-x:auto;padding:11px 14px 0;scrollbar-width:none}
+  .refchips::-webkit-scrollbar{display:none}
+  .refchips a{flex:0 0 auto;font-size:11px;font-weight:700;padding:7px 11px;border-radius:99px;
+    border:1px solid rgba(255,201,60,.32);background:rgba(255,201,60,.07);color:#FFE9B0;white-space:nowrap}
+  .refchips a.on{background:rgba(255,201,60,.22);border-color:rgba(255,201,60,.7);color:#FFF6DA}
 
   .go{display:flex;gap:10px;padding:22px 14px 0}
   .go a{flex:1;text-align:center;padding:12px;border-radius:12px;font-size:12px;font-weight:800;
@@ -82,6 +87,12 @@
     <div class="ttl"><b>كلمات المنهج</b><span>UNITS 1 – 6 · ٢٥١ كلمة</span></div>
     <div class="cnt"></div>
   </header>
+  <div class="refchips">
+    <a class="on" href="words.html">كلمات المنهج</a>
+    <a href="synonyms.html">مترادفات وأضداد</a>
+    <a href="collocations.html">كولوكيشن</a>
+    <a href="difference.html">الفرق بين الكلمات</a>
+  </div>
 
   <div class="srch">
     <div class="box">

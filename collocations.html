@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08081C">
+<title>الكولوكيشن — Mr. Mohammed Gamal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08081C; --cyan:#2BE8E0; --pink:#FF4FA3; --lime:#C6FF4F; --gold:#FFC93C;
+    --txt:#EDF0FF; --mut:#8B90B8; --line:rgba(120,130,220,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:'Noto Sans Arabic','Cairo','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased; min-height:100vh;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(120,140,255,.07) 0 1px,transparent 1px 34px),
+      repeating-linear-gradient(90deg,rgba(120,140,255,.07) 0 1px,transparent 1px 34px),
+      radial-gradient(circle at 80% 6%,rgba(255,79,163,.20),transparent 42%),
+      radial-gradient(circle at 10% 45%,rgba(43,232,224,.15),transparent 40%);
+    background-attachment:fixed;
+  }
+  .app{max-width:390px;margin:0 auto;padding-bottom:34px}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  .name{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
+    font-size:15px;color:#FFE9B0;text-align:center;letter-spacing:.2px;padding:10px 14px 0}
+  .bar{display:flex;align-items:center;gap:10px;padding:12px 14px 0}
+  .back{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;
+    font-size:15px;color:#C9CEEF;background:rgba(255,255,255,.03)}
+  .bar .ttl b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+  .bar .ttl span{display:block;font-size:8.5px;letter-spacing:1.6px;color:var(--cyan);font-weight:700;margin-top:2px}
+
+  .refchips{display:flex;gap:7px;overflow-x:auto;padding:11px 14px 0;scrollbar-width:none}
+  .refchips::-webkit-scrollbar{display:none}
+  .refchips a{flex:0 0 auto;font-size:11px;font-weight:700;padding:7px 11px;border-radius:99px;
+    border:1px solid rgba(255,201,60,.32);background:rgba(255,201,60,.07);color:#FFE9B0;white-space:nowrap}
+  .refchips a.on{background:rgba(255,201,60,.22);border-color:rgba(255,201,60,.7);color:#FFF6DA}
+
+  .srch{padding:11px 14px 0;position:sticky;top:0;z-index:5;
+    background:linear-gradient(180deg,#08081C 62%,rgba(8,8,28,.86));backdrop-filter:blur(6px)}
+  .srch .box{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;
+    padding:9px 12px;background:rgba(255,255,255,.04)}
+  .srch svg{width:14px;height:14px;fill:none;stroke:#8B90B8;stroke-width:2;flex:0 0 14px}
+  .srch input{flex:1;background:none;border:0;outline:none;color:var(--txt);font:inherit;font-size:13px}
+  .srch input::placeholder{color:#6E739B}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:9px 0 10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:6px 10px;border-radius:99px;direction:ltr;
+    border:1px solid var(--line);color:#B9BFE2;background:rgba(255,255,255,.03);white-space:nowrap}
+  .chip.on{background:rgba(43,232,224,.16);border-color:rgba(43,232,224,.6);color:#9DF6F2}
+
+  .wrap{padding:0 14px}
+  .rows{margin-top:12px;border:1px solid rgba(120,130,220,.22);border-radius:14px;overflow:hidden}
+  .row{padding:10px 12px;border-top:1px solid rgba(120,130,220,.16)}
+  .row:first-child{border-top:0}
+  .row:nth-child(odd){background:rgba(255,255,255,.022)}
+  .top{display:flex;align-items:baseline;gap:10px}
+  .top .en{font-size:13px;font-weight:700;direction:ltr;text-align:left;color:#FFF}
+  .top .en i{font-style:normal;font-size:8.5px;color:#7C82AC;margin-inline-start:4px;letter-spacing:.4px}
+  .top .ar{margin-inline-start:auto;font-size:12.5px;color:#D8DCFF;line-height:1.4;text-align:left}
+  .ln{display:flex;align-items:flex-start;gap:7px;margin-top:6px}
+  .lb{flex:0 0 auto;font-size:8.5px;font-weight:800;padding:2px 6px;border-radius:6px;line-height:1.6}
+  .lb.s{background:rgba(43,232,224,.14);border:1px solid rgba(43,232,224,.35);color:#9DF6F2}
+  .lb.a{background:rgba(255,79,163,.14);border:1px solid rgba(255,79,163,.38);color:#FFA6CE}
+  .ln span{flex:1;font-size:11.5px;color:#B9BFE2;direction:ltr;text-align:left;line-height:1.5}
+  .cntline{padding:12px 2px 0;font-size:10px;color:var(--mut);letter-spacing:.4px}
+
+  .pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(120,130,220,.16)}
+  .pair:first-child{border-top:0}
+  .pair:nth-child(odd){background:rgba(255,255,255,.022)}
+  .side{padding:10px 10px}
+  .side+.side{border-inline-start:1px dashed rgba(120,130,220,.3)}
+  .side b{display:block;font-size:12px;font-weight:800;direction:ltr;text-align:left;color:#FFF;line-height:1.35}
+  .side span{display:block;font-size:11px;color:#C3C8EC;margin-top:4px;line-height:1.45}
+
+  .empty{text-align:center;color:var(--mut);font-size:12px;padding:34px 10px;display:none}
+  .go{display:flex;gap:10px;padding:22px 14px 0}
+  .go a{flex:1;text-align:center;padding:12px;border-radius:12px;font-size:12px;font-weight:800;
+    border:1px solid rgba(198,255,79,.45);background:rgba(198,255,79,.12);color:#E7FFB8}
+  .go a.alt{border-color:var(--line);background:rgba(255,255,255,.04);color:#C9CEEF}
+  footer{text-align:center;padding:22px 14px 0;font-size:9px;letter-spacing:1.6px;color:#5D6290}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="name">Mr. Mohammed Gamal</div>
+  <header class="bar">
+    <a class="back" href="index.html" aria-label="رجوع للخريطة">→</a>
+    <div class="ttl"><b>الكولوكيشن</b><span>COLLOCATIONS · ٥٣ تعبير</span></div>
+  </header>
+  <div class="refchips">
+    <a href="words.html">كلمات المنهج</a>
+    <a href="synonyms.html">مترادفات وأضداد</a>
+    <a href="collocations.html" class="on">كولوكيشن</a>
+    <a href="difference.html">الفرق بين الكلمات</a>
+  </div>
+  <div class="srch">
+    <div class="box">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input id="q" type="search" placeholder="دوّر على تعبير أو معناه…" autocomplete="off">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="cntline">من ملف المراجعة — صفحة ٥</div>
+    <div class="rows" id="list">
+        <div class="row" data-s="take action يتخذ اجراء">
+          <div class="top"><div class="en">take action</div><div class="ar">يتخذ اجراء</div></div>
+        </div>
+        <div class="row" data-s="do something يقوم بعمل شي ما">
+          <div class="top"><div class="en">do something</div><div class="ar">يقوم بعمل شي ما</div></div>
+        </div>
+        <div class="row" data-s="do revision يقوم بالمراجعة">
+          <div class="top"><div class="en">do revision</div><div class="ar">يقوم بالمراجعة</div></div>
+        </div>
+        <div class="row" data-s="do work يؤدي العمل">
+          <div class="top"><div class="en">do work</div><div class="ar">يؤدي العمل</div></div>
+        </div>
+        <div class="row" data-s="experience danger يتعرض للخطر / يواجه الخطر">
+          <div class="top"><div class="en">experience danger</div><div class="ar">يتعرض للخطر / يواجه الخطر</div></div>
+        </div>
+        <div class="row" data-s="gain skills يكتسب المهارات">
+          <div class="top"><div class="en">gain skills</div><div class="ar">يكتسب المهارات</div></div>
+        </div>
+        <div class="row" data-s="gain admiration يكتسب الاعجاب">
+          <div class="top"><div class="en">gain admiration</div><div class="ar">يكتسب الاعجاب</div></div>
+        </div>
+        <div class="row" data-s="have harmful effects on له آثار ضارة على">
+          <div class="top"><div class="en">have harmful effects on</div><div class="ar">له آثار ضارة على</div></div>
+        </div>
+        <div class="row" data-s="handle stress يتعامل مع الضغط">
+          <div class="top"><div class="en">handle stress</div><div class="ar">يتعامل مع الضغط</div></div>
+        </div>
+        <div class="row" data-s="make full use of يستفيد استفادة كاملة من">
+          <div class="top"><div class="en">make full use of</div><div class="ar">يستفيد استفادة كاملة من</div></div>
+        </div>
+        <div class="row" data-s="make a difference يشكل فارق">
+          <div class="top"><div class="en">make a difference</div><div class="ar">يشكل فارق</div></div>
+        </div>
+        <div class="row" data-s="make changes يقوم بتغييرات">
+          <div class="top"><div class="en">make changes</div><div class="ar">يقوم بتغييرات</div></div>
+        </div>
+        <div class="row" data-s="make money يجني اموالا">
+          <div class="top"><div class="en">make money</div><div class="ar">يجني اموالا</div></div>
+        </div>
+        <div class="row" data-s="make progress يحقق تقدم">
+          <div class="top"><div class="en">make progress</div><div class="ar">يحقق تقدم</div></div>
+        </div>
+        <div class="row" data-s="make choices يتخذ خيارات">
+          <div class="top"><div class="en">make choices</div><div class="ar">يتخذ خيارات</div></div>
+        </div>
+        <div class="row" data-s="achieve a goal يحقق هدفا">
+          <div class="top"><div class="en">achieve a goal</div><div class="ar">يحقق هدفا</div></div>
+        </div>
+        <div class="row" data-s="make contact يجري اتصالا / يتواصل">
+          <div class="top"><div class="en">make contact</div><div class="ar">يجري اتصالا / يتواصل</div></div>
+        </div>
+        <div class="row" data-s="put / make a plan يضع خطة">
+          <div class="top"><div class="en">put / make a plan</div><div class="ar">يضع خطة</div></div>
+        </div>
+        <div class="row" data-s="return a favor يرد معروفا">
+          <div class="top"><div class="en">return a favor</div><div class="ar">يرد معروفا</div></div>
+        </div>
+        <div class="row" data-s="ruin their career يدمر مسيرتهم المهنية">
+          <div class="top"><div class="en">ruin their career</div><div class="ar">يدمر مسيرتهم المهنية</div></div>
+        </div>
+        <div class="row" data-s="set a trap ينصب فخا">
+          <div class="top"><div class="en">set a trap</div><div class="ar">ينصب فخا</div></div>
+        </div>
+        <div class="row" data-s="take risk يخاطر">
+          <div class="top"><div class="en">take risk</div><div class="ar">يخاطر</div></div>
+        </div>
+        <div class="row" data-s="win a prize يفوز بجائزة">
+          <div class="top"><div class="en">win a prize</div><div class="ar">يفوز بجائزة</div></div>
+        </div>
+        <div class="row" data-s="organize a swap ينظم تبادل">
+          <div class="top"><div class="en">organize a swap</div><div class="ar">ينظم تبادل</div></div>
+        </div>
+        <div class="row" data-s="fall asleep ينام">
+          <div class="top"><div class="en">fall asleep</div><div class="ar">ينام</div></div>
+        </div>
+        <div class="row" data-s="gain followers يكتسب المتابعين">
+          <div class="top"><div class="en">gain followers</div><div class="ar">يكتسب المتابعين</div></div>
+        </div>
+        <div class="row" data-s="create opportunities يخلق فرص">
+          <div class="top"><div class="en">create opportunities</div><div class="ar">يخلق فرص</div></div>
+        </div>
+        <div class="row" data-s="respect cultures يحترم الثقافات">
+          <div class="top"><div class="en">respect cultures</div><div class="ar">يحترم الثقافات</div></div>
+        </div>
+        <div class="row" data-s="improve confidence يحسن الثقة">
+          <div class="top"><div class="en">improve confidence</div><div class="ar">يحسن الثقة</div></div>
+        </div>
+        <div class="row" data-s="cause harm (damage) يسبب ضررا / يسبب دمار">
+          <div class="top"><div class="en">cause harm (damage)</div><div class="ar">يسبب ضررا / يسبب دمار</div></div>
+        </div>
+        <div class="row" data-s="expand horizons يوسع الآفاق">
+          <div class="top"><div class="en">expand horizons</div><div class="ar">يوسع الآفاق</div></div>
+        </div>
+        <div class="row" data-s="promote respect ينمي الاحترام">
+          <div class="top"><div class="en">promote respect</div><div class="ar">ينمي الاحترام</div></div>
+        </div>
+        <div class="row" data-s="adopt green practices يتبنى ممارسات صديقة للبيئة">
+          <div class="top"><div class="en">adopt green practices</div><div class="ar">يتبنى ممارسات صديقة للبيئة</div></div>
+        </div>
+        <div class="row" data-s="keep secrets يحفظ الاسرار">
+          <div class="top"><div class="en">keep secrets</div><div class="ar">يحفظ الاسرار</div></div>
+        </div>
+        <div class="row" data-s="reduce pollution and waste يقلل التلوث والنفايات">
+          <div class="top"><div class="en">reduce pollution and waste</div><div class="ar">يقلل التلوث والنفايات</div></div>
+        </div>
+        <div class="row" data-s="record observations يسجل الملاحظات">
+          <div class="top"><div class="en">record observations</div><div class="ar">يسجل الملاحظات</div></div>
+        </div>
+        <div class="row" data-s="communicate ideas يوصل أفكار">
+          <div class="top"><div class="en">communicate ideas</div><div class="ar">يوصل أفكار</div></div>
+        </div>
+        <div class="row" data-s="schedule posts يجدول المنشورات">
+          <div class="top"><div class="en">schedule posts</div><div class="ar">يجدول المنشورات</div></div>
+        </div>
+        <div class="row" data-s="attend conferences يحضر مؤتمرات">
+          <div class="top"><div class="en">attend conferences</div><div class="ar">يحضر مؤتمرات</div></div>
+        </div>
+        <div class="row" data-s="overuse of resources الإفراط في استخدام الموارد">
+          <div class="top"><div class="en">overuse of resources</div><div class="ar">الإفراط في استخدام الموارد</div></div>
+        </div>
+        <div class="row" data-s="play a role in يلعب دورا في">
+          <div class="top"><div class="en">play a role in</div><div class="ar">يلعب دورا في</div></div>
+        </div>
+        <div class="row" data-s="verify facts يوثق الحقائق">
+          <div class="top"><div class="en">verify facts</div><div class="ar">يوثق الحقائق</div></div>
+        </div>
+        <div class="row" data-s="remain / stay motivated يبقى متحفزا">
+          <div class="top"><div class="en">remain / stay motivated</div><div class="ar">يبقى متحفزا</div></div>
+        </div>
+        <div class="row" data-s="sign a contract يوقع عقدا">
+          <div class="top"><div class="en">sign a contract</div><div class="ar">يوقع عقدا</div></div>
+        </div>
+        <div class="row" data-s="create a campaign ينشئ حملة">
+          <div class="top"><div class="en">create a campaign</div><div class="ar">ينشئ حملة</div></div>
+        </div>
+        <div class="row" data-s="suffer consequences يتحمل العواقب">
+          <div class="top"><div class="en">suffer consequences</div><div class="ar">يتحمل العواقب</div></div>
+        </div>
+        <div class="row" data-s="maintain relationships يحافظ على العلاقات">
+          <div class="top"><div class="en">maintain relationships</div><div class="ar">يحافظ على العلاقات</div></div>
+        </div>
+        <div class="row" data-s="expand a contract يمدد عقدا">
+          <div class="top"><div class="en">expand a contract</div><div class="ar">يمدد عقدا</div></div>
+        </div>
+        <div class="row" data-s="record knowledge يسجل المعرفة">
+          <div class="top"><div class="en">record knowledge</div><div class="ar">يسجل المعرفة</div></div>
+        </div>
+        <div class="row" data-s="practice phrases يتدرب على عبارات">
+          <div class="top"><div class="en">practice phrases</div><div class="ar">يتدرب على عبارات</div></div>
+        </div>
+        <div class="row" data-s="keep his promises يفي بوعوده">
+          <div class="top"><div class="en">keep his promises</div><div class="ar">يفي بوعوده</div></div>
+        </div>
+        <div class="row" data-s="give a chance يمنح فرصة">
+          <div class="top"><div class="en">give a chance</div><div class="ar">يمنح فرصة</div></div>
+        </div>
+        <div class="row" data-s="avoid scams يتجنب عمليات الاحتيال">
+          <div class="top"><div class="en">avoid scams</div><div class="ar">يتجنب عمليات الاحتيال</div></div>
+        </div>
+    </div>
+    <div class="empty" id="empty">مفيش تعبير بالاسم ده. جرّب كلمة تانية.</div>
+  </div>
+  <div class="go">
+    <a href="vocabulary.html">ابدأ تدريب الكلمات ←</a>
+    <a class="alt" href="index.html">الخريطة</a>
+  </div>
+  <footer>MR. MOHAMMED GAMAL · SECONDARY ONE</footer>
+</div>
+<script>
+(function(){{
+  var q=document.getElementById('q'), list=document.getElementById('list'),
+      empty=document.getElementById('empty'), chips=document.getElementById('chips'),
+      items=[].slice.call(list.querySelectorAll('[data-s]')), letter='*';
+  function apply(){{
+    var t=(q.value||'').trim().toLowerCase(), n=0;
+    items.forEach(function(el){{
+      var okS=(!t || el.dataset.s.toLowerCase().indexOf(t)>-1);
+      var okL=(letter==='*' || el.dataset.l===letter);
+      var ok=okS&&okL;
+      el.style.display= ok? '' : 'none';
+      if(ok) n++;
+    }});
+    if(chips) [].forEach.call(chips.querySelectorAll('.chip'), function(c){{ c.style.display = ''; }});
+    empty.style.display = n? 'none':'block';
+  }}
+  q.addEventListener('input', apply);
+  if(chips) chips.addEventListener('click', function(e){{
+    var b=e.target.closest('.chip'); if(!b) return;
+    [].forEach.call(chips.querySelectorAll('.chip'), function(c){{ c.classList.remove('on'); }});
+    b.classList.add('on'); letter=b.dataset.l; apply();
+  }});
+}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08081C">
+<title>الفرق بين الكلمات — Mr. Mohammed Gamal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08081C; --cyan:#2BE8E0; --pink:#FF4FA3; --lime:#C6FF4F; --gold:#FFC93C;
+    --txt:#EDF0FF; --mut:#8B90B8; --line:rgba(120,130,220,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:'Noto Sans Arabic','Cairo','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased; min-height:100vh;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(120,140,255,.07) 0 1px,transparent 1px 34px),
+      repeating-linear-gradient(90deg,rgba(120,140,255,.07) 0 1px,transparent 1px 34px),
+      radial-gradient(circle at 80% 6%,rgba(255,79,163,.20),transparent 42%),
+      radial-gradient(circle at 10% 45%,rgba(43,232,224,.15),transparent 40%);
+    background-attachment:fixed;
+  }
+  .app{max-width:390px;margin:0 auto;padding-bottom:34px}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  .name{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
+    font-size:15px;color:#FFE9B0;text-align:center;letter-spacing:.2px;padding:10px 14px 0}
+  .bar{display:flex;align-items:center;gap:10px;padding:12px 14px 0}
+  .back{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;
+    font-size:15px;color:#C9CEEF;background:rgba(255,255,255,.03)}
+  .bar .ttl b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+  .bar .ttl span{display:block;font-size:8.5px;letter-spacing:1.6px;color:var(--cyan);font-weight:700;margin-top:2px}
+
+  .refchips{display:flex;gap:7px;overflow-x:auto;padding:11px 14px 0;scrollbar-width:none}
+  .refchips::-webkit-scrollbar{display:none}
+  .refchips a{flex:0 0 auto;font-size:11px;font-weight:700;padding:7px 11px;border-radius:99px;
+    border:1px solid rgba(255,201,60,.32);background:rgba(255,201,60,.07);color:#FFE9B0;white-space:nowrap}
+  .refchips a.on{background:rgba(255,201,60,.22);border-color:rgba(255,201,60,.7);color:#FFF6DA}
+
+  .srch{padding:11px 14px 0;position:sticky;top:0;z-index:5;
+    background:linear-gradient(180deg,#08081C 62%,rgba(8,8,28,.86));backdrop-filter:blur(6px)}
+  .srch .box{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;
+    padding:9px 12px;background:rgba(255,255,255,.04)}
+  .srch svg{width:14px;height:14px;fill:none;stroke:#8B90B8;stroke-width:2;flex:0 0 14px}
+  .srch input{flex:1;background:none;border:0;outline:none;color:var(--txt);font:inherit;font-size:13px}
+  .srch input::placeholder{color:#6E739B}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:9px 0 10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:6px 10px;border-radius:99px;direction:ltr;
+    border:1px solid var(--line);color:#B9BFE2;background:rgba(255,255,255,.03);white-space:nowrap}
+  .chip.on{background:rgba(43,232,224,.16);border-color:rgba(43,232,224,.6);color:#9DF6F2}
+
+  .wrap{padding:0 14px}
+  .rows{margin-top:12px;border:1px solid rgba(120,130,220,.22);border-radius:14px;overflow:hidden}
+  .row{padding:10px 12px;border-top:1px solid rgba(120,130,220,.16)}
+  .row:first-child{border-top:0}
+  .row:nth-child(odd){background:rgba(255,255,255,.022)}
+  .top{display:flex;align-items:baseline;gap:10px}
+  .top .en{font-size:13px;font-weight:700;direction:ltr;text-align:left;color:#FFF}
+  .top .en i{font-style:normal;font-size:8.5px;color:#7C82AC;margin-inline-start:4px;letter-spacing:.4px}
+  .top .ar{margin-inline-start:auto;font-size:12.5px;color:#D8DCFF;line-height:1.4;text-align:left}
+  .ln{display:flex;align-items:flex-start;gap:7px;margin-top:6px}
+  .lb{flex:0 0 auto;font-size:8.5px;font-weight:800;padding:2px 6px;border-radius:6px;line-height:1.6}
+  .lb.s{background:rgba(43,232,224,.14);border:1px solid rgba(43,232,224,.35);color:#9DF6F2}
+  .lb.a{background:rgba(255,79,163,.14);border:1px solid rgba(255,79,163,.38);color:#FFA6CE}
+  .ln span{flex:1;font-size:11.5px;color:#B9BFE2;direction:ltr;text-align:left;line-height:1.5}
+  .cntline{padding:12px 2px 0;font-size:10px;color:var(--mut);letter-spacing:.4px}
+
+  .pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(120,130,220,.16)}
+  .pair:first-child{border-top:0}
+  .pair:nth-child(odd){background:rgba(255,255,255,.022)}
+  .side{padding:10px 10px}
+  .side+.side{border-inline-start:1px dashed rgba(120,130,220,.3)}
+  .side b{display:block;font-size:12px;font-weight:800;direction:ltr;text-align:left;color:#FFF;line-height:1.35}
+  .side span{display:block;font-size:11px;color:#C3C8EC;margin-top:4px;line-height:1.45}
+
+  .empty{text-align:center;color:var(--mut);font-size:12px;padding:34px 10px;display:none}
+  .go{display:flex;gap:10px;padding:22px 14px 0}
+  .go a{flex:1;text-align:center;padding:12px;border-radius:12px;font-size:12px;font-weight:800;
+    border:1px solid rgba(198,255,79,.45);background:rgba(198,255,79,.12);color:#E7FFB8}
+  .go a.alt{border-color:var(--line);background:rgba(255,255,255,.04);color:#C9CEEF}
+  footer{text-align:center;padding:22px 14px 0;font-size:9px;letter-spacing:1.6px;color:#5D6290}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="name">Mr. Mohammed Gamal</div>
+  <header class="bar">
+    <a class="back" href="index.html" aria-label="رجوع للخريطة">→</a>
+    <div class="ttl"><b>الفرق بين الكلمات</b><span>NOTICE THE DIFFERENCE · ٤٩ زوج</span></div>
+  </header>
+  <div class="refchips">
+    <a href="words.html">كلمات المنهج</a>
+    <a href="synonyms.html">مترادفات وأضداد</a>
+    <a href="collocations.html">كولوكيشن</a>
+    <a href="difference.html" class="on">الفرق بين الكلمات</a>
+  </div>
+  <div class="srch">
+    <div class="box">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input id="q" type="search" placeholder="دوّر على كلمة من الأزواج…" autocomplete="off">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="cntline">من ملف المراجعة — صفحة ٧</div>
+    <div class="rows" id="list">
+        <div class="pair" data-s="abroad في الخارج (دول أخرى) aboard على متن وسيلة نقل (سفينة، طائرة، قطار)">
+          <div class="side"><b>abroad</b><span>في الخارج (دول أخرى)</span></div>
+          <div class="side"><b>aboard</b><span>على متن وسيلة نقل (سفينة، طائرة، قطار)</span></div>
+        </div>
+        <div class="pair" data-s="advice نصيحة advise ينصح">
+          <div class="side"><b>advice</b><span>نصيحة</span></div>
+          <div class="side"><b>advise</b><span>ينصح</span></div>
+        </div>
+        <div class="pair" data-s="affect يؤثر على effect تأثير">
+          <div class="side"><b>affect</b><span>يؤثر على</span></div>
+          <div class="side"><b>effect</b><span>تأثير</span></div>
+        </div>
+        <div class="pair" data-s="along بطول a long طويل">
+          <div class="side"><b>along</b><span>بطول</span></div>
+          <div class="side"><b>a long</b><span>طويل</span></div>
+        </div>
+        <div class="pair" data-s="analysis تحليل analyses تحليلات">
+          <div class="side"><b>analysis</b><span>تحليل</span></div>
+          <div class="side"><b>analyses</b><span>تحليلات</span></div>
+        </div>
+        <div class="pair" data-s="anxious قلق / متوتر anxiety قلق / توتر">
+          <div class="side"><b>anxious</b><span>قلق / متوتر</span></div>
+          <div class="side"><b>anxiety</b><span>قلق / توتر</span></div>
+        </div>
+        <div class="pair" data-s="breathe يتنفس breath نفس / شهيق">
+          <div class="side"><b>breathe</b><span>يتنفس</span></div>
+          <div class="side"><b>breath</b><span>نفس / شهيق</span></div>
+        </div>
+        <div class="pair" data-s="challenge يتحدى / يواجه challenging صعب / يتطلب مجهود">
+          <div class="side"><b>challenge</b><span>يتحدى / يواجه</span></div>
+          <div class="side"><b>challenging</b><span>صعب / يتطلب مجهود</span></div>
+        </div>
+        <div class="pair" data-s="change يغير / يبدل exchange تغيير / فكة (نقود معدنية)">
+          <div class="side"><b>change</b><span>يغير / يبدل</span></div>
+          <div class="side"><b>exchange</b><span>تغيير / فكة (نقود معدنية)</span></div>
+        </div>
+        <div class="pair" data-s="cloth قماش clothe يلبس">
+          <div class="side"><b>cloth</b><span>قماش</span></div>
+          <div class="side"><b>clothe</b><span>يلبس</span></div>
+        </div>
+        <div class="pair" data-s="communicate with يتواصل مع شخص communicate in يتواصل بلغة معينة">
+          <div class="side"><b>communicate with</b><span>يتواصل مع شخص</span></div>
+          <div class="side"><b>communicate in</b><span>يتواصل بلغة معينة</span></div>
+        </div>
+        <div class="pair" data-s="confident واثق confidence الثقة">
+          <div class="side"><b>confident</b><span>واثق</span></div>
+          <div class="side"><b>confidence</b><span>الثقة</span></div>
+        </div>
+        <div class="pair" data-s="confused مرتبك confusing مربك">
+          <div class="side"><b>confused</b><span>مرتبك</span></div>
+          <div class="side"><b>confusing</b><span>مربك</span></div>
+        </div>
+        <div class="pair" data-s="defense دفاع attack هجوم">
+          <div class="side"><b>defense</b><span>دفاع</span></div>
+          <div class="side"><b>attack</b><span>هجوم</span></div>
+        </div>
+        <div class="pair" data-s="effect تأثير affect يؤثر">
+          <div class="side"><b>effect</b><span>تأثير</span></div>
+          <div class="side"><b>affect</b><span>يؤثر</span></div>
+        </div>
+        <div class="pair" data-s="embarrassed محرج / شاعر بالحرج embarrassing محرج (يسبب الحرج)">
+          <div class="side"><b>embarrassed</b><span>محرج / شاعر بالحرج</span></div>
+          <div class="side"><b>embarrassing</b><span>محرج (يسبب الحرج)</span></div>
+        </div>
+        <div class="pair" data-s="employer صاحب عمل employee موظف">
+          <div class="side"><b>employer</b><span>صاحب عمل</span></div>
+          <div class="side"><b>employee</b><span>موظف</span></div>
+        </div>
+        <div class="pair" data-s="experience خبرة / يمر بتجربة experiment تجربة علمية / يجري تجربة">
+          <div class="side"><b>experience</b><span>خبرة / يمر بتجربة</span></div>
+          <div class="side"><b>experiment</b><span>تجربة علمية / يجري تجربة</span></div>
+        </div>
+        <div class="pair" data-s="go shopping يذهب للتسوق do the shopping يقوم بالتسوق">
+          <div class="side"><b>go shopping</b><span>يذهب للتسوق</span></div>
+          <div class="side"><b>do the shopping</b><span>يقوم بالتسوق</span></div>
+        </div>
+        <div class="pair" data-s="grade الدرجة في امتحان أو مادة degree الشهادة الجامعية (بكالوريوس/ماجستير/دكتوراه)">
+          <div class="side"><b>grade</b><span>الدرجة في امتحان أو مادة</span></div>
+          <div class="side"><b>degree</b><span>الشهادة الجامعية (بكالوريوس/ماجستير/دكتوراه)</span></div>
+        </div>
+        <div class="pair" data-s="historical تاريخي (له علاقة بالتاريخ) historic تاريخي (أثري / حدث مهم)">
+          <div class="side"><b>historical</b><span>تاريخي (له علاقة بالتاريخ)</span></div>
+          <div class="side"><b>historic</b><span>تاريخي (أثري / حدث مهم)</span></div>
+        </div>
+        <div class="pair" data-s="improve يحسن / يتطور prove يثبت / يبرهن">
+          <div class="side"><b>improve</b><span>يحسن / يتطور</span></div>
+          <div class="side"><b>prove</b><span>يثبت / يبرهن</span></div>
+        </div>
+        <div class="pair" data-s="interaction تفاعل / تواصل / تداخل interruption انقطاع / مقاطعة / توقف">
+          <div class="side"><b>interaction</b><span>تفاعل / تواصل / تداخل</span></div>
+          <div class="side"><b>interruption</b><span>انقطاع / مقاطعة / توقف</span></div>
+        </div>
+        <div class="pair" data-s="interviewer المحاور / الشخص الذي يجري المقابلة interviewee الشخص الذي تُجرى معه المقابلة">
+          <div class="side"><b>interviewer</b><span>المحاور / الشخص الذي يجري المقابلة</span></div>
+          <div class="side"><b>interviewee</b><span>الشخص الذي تُجرى معه المقابلة</span></div>
+        </div>
+        <div class="pair" data-s="involve يشمل / يشارك evolve يتطور">
+          <div class="side"><b>involve</b><span>يشمل / يشارك</span></div>
+          <div class="side"><b>evolve</b><span>يتطور</span></div>
+        </div>
+        <div class="pair" data-s="lie (lied – lied) يكذب lie (lay – lain) يستلقي / يتمدد">
+          <div class="side"><b>lie (lied – lied)</b><span>يكذب</span></div>
+          <div class="side"><b>lie (lay – lain)</b><span>يستلقي / يتمدد</span></div>
+        </div>
+        <div class="pair" data-s="multicultural متعدد الثقافات multilingual متعدد اللغات">
+          <div class="side"><b>multicultural</b><span>متعدد الثقافات</span></div>
+          <div class="side"><b>multilingual</b><span>متعدد اللغات</span></div>
+        </div>
+        <div class="pair" data-s="neighbor جار neighborhood حي">
+          <div class="side"><b>neighbor</b><span>جار</span></div>
+          <div class="side"><b>neighborhood</b><span>حي</span></div>
+        </div>
+        <div class="pair" data-s="optimism التفاؤل pessimism تشاؤم">
+          <div class="side"><b>optimism</b><span>التفاؤل</span></div>
+          <div class="side"><b>pessimism</b><span>تشاؤم</span></div>
+        </div>
+        <div class="pair" data-s="owe يدين بـ / يكون مدينا own يملك / خاص به">
+          <div class="side"><b>owe</b><span>يدين بـ / يكون مدينا</span></div>
+          <div class="side"><b>own</b><span>يملك / خاص به</span></div>
+        </div>
+        <div class="pair" data-s="passion شغف / حب عميق passionate شغوف / متحمس">
+          <div class="side"><b>passion</b><span>شغف / حب عميق</span></div>
+          <div class="side"><b>passionate</b><span>شغوف / متحمس</span></div>
+        </div>
+        <div class="pair" data-s="patience صبر patient مريض / صبور">
+          <div class="side"><b>patience</b><span>صبر</span></div>
+          <div class="side"><b>patient</b><span>مريض / صبور</span></div>
+        </div>
+        <div class="pair" data-s="plant نبات / مصنع planet كوكب">
+          <div class="side"><b>plant</b><span>نبات / مصنع</span></div>
+          <div class="side"><b>planet</b><span>كوكب</span></div>
+        </div>
+        <div class="pair" data-s="pride فخر proud فخور">
+          <div class="side"><b>pride</b><span>فخر</span></div>
+          <div class="side"><b>proud</b><span>فخور</span></div>
+        </div>
+        <div class="pair" data-s="private خاص / شخصي special مميز / استثنائي">
+          <div class="side"><b>private</b><span>خاص / شخصي</span></div>
+          <div class="side"><b>special</b><span>مميز / استثنائي</span></div>
+        </div>
+        <div class="pair" data-s="process عملية (خطوات) operation عملية جراحية">
+          <div class="side"><b>process</b><span>عملية (خطوات)</span></div>
+          <div class="side"><b>operation</b><span>عملية جراحية</span></div>
+        </div>
+        <div class="pair" data-s="realize يدرك شيئا أو يفهمه فجأة recognize يتعرف على شخص أو شيء سبق رؤيته أو معرفته">
+          <div class="side"><b>realize</b><span>يدرك شيئا أو يفهمه فجأة</span></div>
+          <div class="side"><b>recognize</b><span>يتعرف على شخص أو شيء سبق رؤيته أو معرفته</span></div>
+        </div>
+        <div class="pair" data-s="reward مكافأة مقابل جهد أو فعل جيد award جائزة رسمية">
+          <div class="side"><b>reward</b><span>مكافأة مقابل جهد أو فعل جيد</span></div>
+          <div class="side"><b>award</b><span>جائزة رسمية</span></div>
+        </div>
+        <div class="pair" data-s="rise يرتفع (الأسعار/الشمس) raise يرفع / يربي / يجمع">
+          <div class="side"><b>rise</b><span>يرتفع (الأسعار/الشمس)</span></div>
+          <div class="side"><b>raise</b><span>يرفع / يربي / يجمع</span></div>
+        </div>
+        <div class="pair" data-s="role دور rule قاعدة">
+          <div class="side"><b>role</b><span>دور</span></div>
+          <div class="side"><b>rule</b><span>قاعدة</span></div>
+        </div>
+        <div class="pair" data-s="scene مسرح جريمة / مكان حدث / مشهد في فيلم scenery منظر طبيعي">
+          <div class="side"><b>scene</b><span>مسرح جريمة / مكان حدث / مشهد في فيلم</span></div>
+          <div class="side"><b>scenery</b><span>منظر طبيعي</span></div>
+        </div>
+        <div class="pair" data-s="store يخزن restore يرمم / يعيد / يستعيد">
+          <div class="side"><b>store</b><span>يخزن</span></div>
+          <div class="side"><b>restore</b><span>يرمم / يعيد / يستعيد</span></div>
+        </div>
+        <div class="pair" data-s="stressed متوتر stressful مسبب للتوتر">
+          <div class="side"><b>stressed</b><span>متوتر</span></div>
+          <div class="side"><b>stressful</b><span>مسبب للتوتر</span></div>
+        </div>
+        <div class="pair" data-s="sustainable مستدام (يمكن أن يستمر طويلا) temporary مؤقت / قصير الأجل">
+          <div class="side"><b>sustainable</b><span>مستدام (يمكن أن يستمر طويلا)</span></div>
+          <div class="side"><b>temporary</b><span>مؤقت / قصير الأجل</span></div>
+        </div>
+        <div class="pair" data-s="transform يغير / يحول transport ينقل">
+          <div class="side"><b>transform</b><span>يغير / يحول</span></div>
+          <div class="side"><b>transport</b><span>ينقل</span></div>
+        </div>
+        <div class="pair" data-s="value يقدر أو قيمة valuable ثمين / قيم">
+          <div class="side"><b>value</b><span>يقدر أو قيمة</span></div>
+          <div class="side"><b>valuable</b><span>ثمين / قيم</span></div>
+        </div>
+        <div class="pair" data-s="wealth ثروة wealthy ثري">
+          <div class="side"><b>wealth</b><span>ثروة</span></div>
+          <div class="side"><b>wealthy</b><span>ثري</span></div>
+        </div>
+        <div class="pair" data-s="win يفوز / يكسب (مادي / رسمي) (كأس / مباراة / ...) gain يكتسب (معنوي) (خبرة / معرفة / معلومات / شهرة)">
+          <div class="side"><b>win</b><span>يفوز / يكسب (مادي / رسمي) (كأس / مباراة / ...)</span></div>
+          <div class="side"><b>gain</b><span>يكتسب (معنوي) (خبرة / معرفة / معلومات / شهرة)</span></div>
+        </div>
+        <div class="pair" data-s="wisdom حكمة wise حكيم">
+          <div class="side"><b>wisdom</b><span>حكمة</span></div>
+          <div class="side"><b>wise</b><span>حكيم</span></div>
+        </div>
+    </div>
+    <div class="empty" id="empty">مفيش زوج بالاسم ده. جرّب كلمة تانية.</div>
+  </div>
+  <div class="go">
+    <a href="vocabulary.html">ابدأ تدريب الكلمات ←</a>
+    <a class="alt" href="index.html">الخريطة</a>
+  </div>
+  <footer>MR. MOHAMMED GAMAL · SECONDARY ONE</footer>
+</div>
+<script>
+(function(){{
+  var q=document.getElementById('q'), list=document.getElementById('list'),
+      empty=document.getElementById('empty'), chips=document.getElementById('chips'),
+      items=[].slice.call(list.querySelectorAll('[data-s]')), letter='*';
+  function apply(){{
+    var t=(q.value||'').trim().toLowerCase(), n=0;
+    items.forEach(function(el){{
+      var okS=(!t || el.dataset.s.toLowerCase().indexOf(t)>-1);
+      var okL=(letter==='*' || el.dataset.l===letter);
+      var ok=okS&&okL;
+      el.style.display= ok? '' : 'none';
+      if(ok) n++;
+    }});
+    if(chips) [].forEach.call(chips.querySelectorAll('.chip'), function(c){{ c.style.display = ''; }});
+    empty.style.display = n? 'none':'block';
+  }}
+  q.addEventListener('input', apply);
+  if(chips) chips.addEventListener('click', function(e){{
+    var b=e.target.closest('.chip'); if(!b) return;
+    [].forEach.call(chips.querySelectorAll('.chip'), function(c){{ c.classList.remove('on'); }});
+    b.classList.add('on'); letter=b.dataset.l; apply();
+  }});
+}})();
+</script>
+</body>
+</html>

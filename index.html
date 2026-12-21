@@ -67,13 +67,18 @@
     background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 
   /* ---------- reference links ---------- */
-  .refs{display:flex;gap:9px;margin:14px 14px 0}
-  .refs a{flex:1;display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:13px;
+  .refs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 14px 0}
+  .refs a{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:13px;
     border:1px solid rgba(120,130,220,.4);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02))}
   .refs a:active{transform:translateY(1px)}
   .refs .ico{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;
     background:rgba(43,232,224,.14);border:1px solid rgba(43,232,224,.45)}
   .refs .ico svg{width:14px;height:14px;fill:none;stroke:#9DF6F2;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .refs a.wide{grid-column:1 / -1}
+  .refs a.pink .ico{background:rgba(255,79,163,.14);border-color:rgba(255,79,163,.5)}
+  .refs a.pink .ico svg{stroke:#FFA6CE}
+  .refs a.lime .ico{background:rgba(198,255,79,.12);border-color:rgba(198,255,79,.45)}
+  .refs a.lime .ico svg{stroke:#DFFFA0}
   .refs a.gold .ico{background:rgba(255,201,60,.14);border-color:rgba(255,201,60,.5)}
   .refs a.gold .ico svg{stroke:#FFE09A}
   .refs a{min-width:0;color:var(--txt)}
@@ -193,6 +198,18 @@
     <a href="story-guide.html" class="gold">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
       <span class="txt"><b>ملخص القصة</b><em>ملخص · شخصيات · كلمات</em></span>
+    </a>
+    <a href="synonyms.html" class="pink">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h10M4 8l3-3M4 8l3 3"/><path d="M20 16H10M20 16l-3-3M20 16l-3 3"/></svg></span>
+      <span class="txt"><b>مترادفات وأضداد</b><em>٦٢ كلمة</em></span>
+    </a>
+    <a href="collocations.html" class="lime">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M9 7h9M6 12h12M9 17h9"/></svg></span>
+      <span class="txt"><b>الكولوكيشن</b><em>٥٣ تعبير</em></span>
+    </a>
+    <a href="difference.html" class="wide">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h7v10H4z"/><path d="M13 7h7v10h-7z"/></svg></span>
+      <span class="txt"><b>الفرق بين الكلمات</b><em>٤٩ زوج · NOTICE THE DIFFERENCE</em></span>
     </a>
   </div>
 
