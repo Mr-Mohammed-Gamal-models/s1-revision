@@ -145,7 +145,7 @@
     el.stage.innerHTML =
       '<div class="finish" style="text-align:right;padding:18px 14px">'+
         '<div class="head" style="padding:0 0 10px"><div class="k">FINAL EXAM · TERM 1</div>'+
-        '<div class="hrow"><h1 style="font-family:inherit;font-weight:800;font-size:24px;line-height:1.25">Full Exam <em style="font-style:normal;color:#C6FF4F">· 30 Marks</em></h1>'+
+        '<div class="hrow wrap"><h1 style="font-family:inherit;font-weight:800;font-size:24px;line-height:1.25">Full Exam <em style="font-style:normal;color:#C6FF4F">· 30 Marks</em></h1>'+
         '<div class="h2ar">امتحان كامل ٣٠ درجة</div></div>'+
         '<p style="font-size:11px;color:#8B90B8;line-height:1.8;margin-top:8px">امتحان تجريبي على شكل ورقة ٢٠٢٧: ٨ مفردات وتراكيب، ٧ قراءة، ٤ ترجمة، ٣ قصة، ٨ كتابة. الوقت '+ar(MIN)+' دقيقة، والامتحان الحقيقي ساعتين ونص.</p></div>'+
         '<table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:11.5px;margin:8px 0 4px">'+

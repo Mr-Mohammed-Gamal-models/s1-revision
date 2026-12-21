@@ -141,6 +141,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .h2ar{font-size:10px;color:#8B90B8;font-weight:600;letter-spacing:0;margin-bottom:8px}
 .hrow{display:flex;align-items:baseline;justify-content:space-between;gap:9px;margin-bottom:8px;direction:ltr}
 .hrow.mid{justify-content:center}
+.hrow.wrap{flex-wrap:wrap;gap:4px 10px}
+.hrow.wrap .h2ar{margin-left:auto}
 .hrow .h2ar{direction:rtl;margin-bottom:0}
 .finish .hrow h2{margin-bottom:0}
 .sheet .in h3 i{font-style:normal;font-size:9.5px;color:#8B90B8;margin:0;letter-spacing:0;font-weight:600;direction:rtl}
