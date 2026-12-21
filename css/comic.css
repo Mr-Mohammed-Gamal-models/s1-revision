@@ -444,3 +444,5 @@ footer{color:var(--soft) !important}
 .finish table{font-size:13px !important}
 .finish table td[style*="tabular-nums"]{font-size:14.5px !important;font-weight:800 !important;color:var(--ink) !important}
 .finish table th{font-size:9.5px !important}
+/* reading tags: comic cyan instead of the old lime */
+.badge.g{background:var(--cyan) !important;color:var(--ink) !important;border:2px solid var(--ink) !important}
