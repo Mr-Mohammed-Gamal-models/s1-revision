@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08081C">
+<title>مراجعة أولى ثانوي — Mr. Mohammed Gamal</title>
+<style>
+  :root{
+    --bg:#08081C; --cyan:#2BE8E0; --pink:#FF4FA3; --lime:#C6FF4F; --gold:#FFC93C;
+    --txt:#EDF0FF; --mut:#8B90B8; --line:rgba(120,130,220,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:'Noto Sans Arabic','Cairo','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased; min-height:100vh;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(120,140,255,.07) 0 1px,transparent 1px 34px),
+      repeating-linear-gradient(90deg,rgba(120,140,255,.07) 0 1px,transparent 1px 34px),
+      radial-gradient(circle at 80% 6%,rgba(255,79,163,.20),transparent 42%),
+      radial-gradient(circle at 10% 45%,rgba(43,232,224,.15),transparent 40%),
+      radial-gradient(circle at 70% 95%,rgba(198,255,79,.10),transparent 45%);
+    background-attachment:fixed;
+  }
+  .app{max-width:390px;margin:0 auto;padding-bottom:8px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .hud{display:flex;align-items:center;gap:10px;padding:12px 14px 0}
+  .lvl{display:flex;align-items:center;gap:5px;direction:ltr;
+    background:rgba(43,232,224,.12);border:1px solid rgba(43,232,224,.5);
+    color:#9DF6F2;font-size:10px;font-weight:700;padding:6px 10px;border-radius:9px;letter-spacing:.4px}
+  .lvl b{font-size:12.5px;color:#fff}
+  .stars{margin-right:auto;display:flex;align-items:center;gap:3px;direction:ltr}
+  .stars svg{width:13px;height:13px;fill:none;stroke:#4B4F76;stroke-width:1.7;stroke-linejoin:round}
+  .stars svg.on{fill:var(--gold);stroke:var(--gold)}
+  .stars .cnt{font-size:10.5px;color:var(--mut);margin-right:5px;font-variant-numeric:tabular-nums}
+
+  /* ---------- heading ---------- */
+  .head{padding:16px 14px 0}
+  .head .k{font-size:9px;letter-spacing:2.2px;color:var(--cyan);font-weight:700}
+  .head h1{font-family:'Noto Kufi Arabic','Cairo',sans-serif;font-weight:800;font-size:26px;line-height:1.35;margin-top:7px;
+    text-shadow:0 0 22px rgba(43,232,224,.30)}
+  .head h1 em{font-style:normal;color:var(--lime)}
+  .head p{font-size:10.5px;color:var(--mut);margin-top:7px;line-height:1.75}
+
+  .xp{margin:14px 14px 0;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;
+    border:1px solid rgba(255,255,255,.08)}
+  .xp span{display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,var(--cyan),var(--lime));
+    box-shadow:0 0 12px rgba(198,255,79,.55);transition:width .45s ease}
+  .xpl{display:flex;justify-content:space-between;margin:6px 14px 0;font-size:9.5px;color:#7C82AC}
+  .xpl b{color:#B9BFE2;font-weight:600}
+
+  /* ---------- map ---------- */
+  .map{position:relative;width:100%;aspect-ratio:390/900;margin-top:8px}
+  .map svg.track{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .stop{position:absolute;left:0;right:0;height:64px;top:var(--y);transform:translateY(-50%);
+    display:block;width:100%;text-align:right}
+  .node{position:absolute;top:50%;width:52px;height:52px;border-radius:50%;transform:translate(-50%,-50%);
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 35% 30%,#22224A,#101028);
+    border:2px solid rgba(43,232,224,.55);
+    box-shadow:0 0 18px rgba(43,232,224,.25),inset 0 0 12px rgba(43,232,224,.12)}
+  .stop.side-r .node{left:74.9%}
+  .stop.side-l .node{left:24.6%}
+  .node svg.ic{width:23px;height:23px;stroke:var(--cyan);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .node .n{position:absolute;top:-7px;left:-7px;width:20px;height:20px;border-radius:50%;background:var(--lime);color:#0A0A18;
+    font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 10px rgba(198,255,79,.65);font-variant-numeric:tabular-nums}
+  .stop.pink .node{border-color:rgba(255,79,163,.6);box-shadow:0 0 18px rgba(255,79,163,.25),inset 0 0 12px rgba(255,79,163,.12)}
+  .stop.pink .node svg.ic{stroke:var(--pink)}
+  .stop.gold .node{border-color:rgba(255,201,60,.65);box-shadow:0 0 18px rgba(255,201,60,.3),inset 0 0 12px rgba(255,201,60,.12)}
+  .stop.gold .node svg.ic{stroke:var(--gold)}
+  .stop.done .node{background:radial-gradient(circle at 35% 30%,#1B4A3C,#0E2A22);border-color:rgba(198,255,79,.8);
+    box-shadow:0 0 20px rgba(198,255,79,.35),inset 0 0 12px rgba(198,255,79,.15)}
+  .stop.done .node svg.ic{stroke:var(--lime)}
+
+  .chip{position:absolute;top:50%;transform:translateY(-50%);width:57%;
+    background:linear-gradient(160deg,rgba(24,24,56,.95),rgba(14,14,34,.95));
+    border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:block}
+  .stop.side-r .chip{left:2.5%}
+  .stop.side-l .chip{left:40.5%}
+  .chip .t{font-family:'Noto Kufi Arabic','Cairo',sans-serif;font-size:12.5px;font-weight:700;line-height:1.4}
+  .chip .en{font-family:'Noto Serif',Georgia,serif;font-size:8px;letter-spacing:.6px;text-transform:uppercase;color:#7F86B0;
+    margin-top:1px;line-height:1.4}
+  .chip .m{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:9.5px;color:#A9AFD6}
+  .chip .m b{color:#fff;font-size:10.5px;font-weight:700}
+  .chip .tag{margin-right:auto;font-size:8px;font-weight:800;padding:2px 6px;border-radius:5px;
+    background:rgba(198,255,79,.14);color:var(--lime);border:1px solid rgba(198,255,79,.4);display:none}
+  .stop.done .chip{border-color:rgba(198,255,79,.45)}
+  .stop.done .chip .tag{display:inline-block}
+  .stop:active .chip{transform:translateY(-50%) scale(.985)}
+  .stop:focus-visible .chip{outline:2px solid var(--cyan);outline-offset:2px}
+
+  .start{margin-right:auto;font-size:8px;font-weight:800;color:#0A0A18;background:var(--lime);
+    border-radius:5px;padding:2px 6px;letter-spacing:.2px}
+
+  /* ---------- exam ---------- */
+  .exam{margin:2px 14px 0;position:relative;border-radius:18px;padding:16px 15px;overflow:hidden;
+    background:linear-gradient(140deg,#2A1660,#3E1350 55%,#12102E);
+    border:1px solid rgba(255,79,163,.45);box-shadow:0 0 34px rgba(255,79,163,.20)}
+  .exam .glow{position:absolute;width:190px;height:190px;border-radius:50%;left:-50px;top:-70px;
+    background:radial-gradient(circle,rgba(255,201,60,.42),transparent 68%)}
+  .exam .lbl{position:relative;font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:700}
+  .exam h2{position:relative;font-family:'Noto Kufi Arabic','Cairo',sans-serif;font-size:20px;font-weight:800;margin-top:6px;line-height:1.35}
+  .exam .nums{position:relative;display:flex;gap:18px;margin-top:11px}
+  .exam .nums div{font-size:9px;color:#B9A8D6}
+  .exam .nums b{display:block;font-size:17px;color:#fff;margin-bottom:1px;font-variant-numeric:tabular-nums}
+  .exam.is-done{border-color:rgba(198,255,79,.45)}
+  .exam .btn{position:relative;display:block;width:100%;margin-top:14px;text-align:center;
+    background:linear-gradient(90deg,var(--pink),#FF7A5A);color:#fff;font-weight:800;font-size:12.5px;padding:12px;border-radius:11px;
+    box-shadow:0 6px 18px -6px rgba(255,79,163,.85)}
+  .exam .btn:active{transform:translateY(1px)}
+
+  .tip{margin:12px 14px 0;display:flex;gap:9px;align-items:flex-start;background:rgba(255,201,60,.08);
+    border:1px solid rgba(255,201,60,.35);border-radius:12px;padding:10px 11px}
+  .tip svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:2;flex:none;margin-top:2px}
+  .tip p{font-size:10px;line-height:1.75;color:#D8C9A0}
+  .tip p b{color:var(--gold)}
+
+  footer{margin-top:16px;padding:12px 14px 18px;border-top:1px solid rgba(255,255,255,.08);
+    display:flex;justify-content:space-between;align-items:center;gap:10px}
+  footer .a{font-family:'Noto Serif',Georgia,serif;font-style:italic;font-size:11px;color:#B9BEDC}
+  footer .b{font-size:8px;letter-spacing:1.2px;color:#5C6187}
+
+  .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:#1B1B41;border:1px solid rgba(170,180,255,.55);color:#fff;font-size:12px;font-weight:600;
+    padding:11px 16px;border-radius:12px;box-shadow:0 14px 30px -8px #000,0 0 0 4px rgba(10,10,30,.55);
+    max-width:320px;text-align:center;line-height:1.55;transition:opacity .2s,transform .2s;z-index:9}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){.toast,.xp span{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="hud">
+    <div class="lvl" aria-label="المستوى"><span>LEVEL</span> <b id="lvlNum">1</b></div>
+    <div class="stars" id="stars" aria-label="نجومك">
+      <span class="cnt" id="starCnt">٠ / ٧</span>
+    </div>
+  </div>
+
+  <header class="head">
+    <div class="k">أولى ثانوي · الترم الأول</div>
+    <h1>الطريق <em>للامتحان</em></h1>
+    <p>٧ محطات، وكل محطة بتضيف نجمة على شريطك. خلّص اللي تقدر عليه، والباقي بيتحفظ على جهازك.</p>
+  </header>
+
+  <div class="xp"><span id="xpFill"></span></div>
+  <div class="xpl"><span id="xpPct">٠٪</span><span><b id="xpCount">٠ من ٧</b> محطات</span></div>
+
+  <nav class="map" id="map" aria-label="محطات المراجعة">
+    <svg class="track" viewBox="0 0 390 900" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+      <path d="M292 50C200 105 96 118 96 175C96 232 292 246 292 300C292 356 96 372 96 425C96 480 292 494 292 550C292 606 96 620 96 675C96 732 292 746 292 800"
+        stroke="rgba(43,232,224,.20)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M292 50C200 105 96 118 96 175C96 232 292 246 292 300C292 356 96 372 96 425C96 480 292 494 292 550C292 606 96 620 96 675C96 732 292 746 292 800"
+        stroke="#2BE8E0" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 10" opacity=".85"/>
+    </svg>
+
+    <button class="stop side-r" style="--y:5.56%" data-id="vocabulary" data-name="الكلمات">
+      <span class="node"><span class="n">1</span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H4zM20 5h-7a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h7z"/></svg>
+      </span>
+      <span class="chip">
+        <span class="t">الكلمات</span>
+        <span class="en">Vocabulary</span>
+        <span class="m"><b>٣٥٤</b> سؤال <span class="tag">خلصت ✓</span><span class="start" id="startTag">ابدأ هنا</span></span>
+      </span>
+    </button>
+
+    <button class="stop side-l pink" style="--y:19.44%" data-id="grammar" data-name="القواعد">
+      <span class="node"><span class="n">2</span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="18" cy="12" r="2"/></svg>
+      </span>
+      <span class="chip">
+        <span class="t">القواعد</span>
+        <span class="en">Grammar</span>
+        <span class="m"><b>٢٤٧</b> سؤال <span class="tag">خلصت ✓</span></span>
+      </span>
+    </button>
+
+    <button class="stop side-r" style="--y:33.33%" data-id="rewrite" data-name="إعادة الصياغة">
+      <span class="node"><span class="n">3</span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9M4 12h13M4 17h7"/><path d="M17 15l3 3-3 3"/></svg>
+      </span>
+      <span class="chip">
+        <span class="t">إعادة الصياغة</span>
+        <span class="en">Rewrite</span>
+        <span class="m"><b>٩٦</b> سؤال <span class="tag">خلصت ✓</span></span>
+      </span>
+    </button>
+
+    <button class="stop side-l pink" style="--y:47.22%" data-id="translation" data-name="الترجمة">
+      <span class="node"><span class="n">4</span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h7v13H4zM13 6h7v13h-7z"/><path d="M11 6c1.5-1.6 3.5-1.6 5 0"/></svg>
+      </span>
+      <span class="chip">
+        <span class="t">الترجمة</span>
+        <span class="en">Translation</span>
+        <span class="m"><b>٣٢</b> سؤال <span class="tag">خلصت ✓</span></span>
+      </span>
+    </button>
+
+    <button class="stop side-r gold" style="--y:61.11%" data-id="story" data-name="القصة">
+      <span class="node"><span class="n">5</span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      </span>
+      <span class="chip">
+        <span class="t">القصة</span>
+        <span class="en">The Old Man &amp; the Sea</span>
+        <span class="m"><b>٣١</b> سؤال <span class="tag">خلصت ✓</span></span>
+      </span>
+    </button>
+
+    <button class="stop side-l pink" style="--y:75%" data-id="writing" data-name="الكتابة">
+      <span class="node"><span class="n">6</span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L9 19l-5 1 1-5z"/><path d="M13.5 6.5l4 4"/></svg>
+      </span>
+      <span class="chip">
+        <span class="t">الكتابة</span>
+        <span class="en">Writing</span>
+        <span class="m"><b>٨١</b> سؤال <span class="tag">خلصت ✓</span></span>
+      </span>
+    </button>
+
+    <button class="stop side-r" style="--y:88.89%" data-id="reading" data-name="القراءة">
+      <span class="node"><span class="n">7</span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 6h8v12H3zM13 6h8v12h-8z"/><path d="M6 9h2M6 12h2M16 9h2M16 12h2"/></svg>
+      </span>
+      <span class="chip">
+        <span class="t">القراءة</span>
+        <span class="en">Reading</span>
+        <span class="m">قطع وأسئلة <span class="tag">خلصت ✓</span></span>
+      </span>
+    </button>
+  </nav>
+
+  <section class="exam">
+    <div class="glow"></div>
+    <div class="lbl">المحطة الأخيرة</div>
+    <h2>امتحان كامل ٣٠ درجة</h2>
+    <div class="nums"><div><b>٦٠</b>دقيقة</div><div><b>٥</b>أقسام</div><div><b>٣٠</b>درجة</div></div>
+    <button class="btn" id="examBtn">ابدأ الامتحان</button>
+  </section>
+
+  <div class="tip">
+    <svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+    <p>قاعدة المحطة ١: أول <b>٥٠ سؤال</b> في الكلمات إجابتين من خمسة. جاوبت واحدة؟ خسرت نص السؤال.</p>
+  </div>
+
+  <footer>
+    <div class="a">Mr. Mohammed Gamal</div>
+    <div class="b">SECONDARY ONE · TERM 1</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/progress.js"></script>
+<script>
+(function(){
+  'use strict';
+  var KEY = 's1-revision-progress-v1';
+  var STATIONS = ['vocabulary','grammar','rewrite','translation','story','writing','reading'];
+
+  /* progress is stored on the device by js/progress.js, same pattern as the other grade sites.
+     A station page calls S1Progress.complete('vocabulary') when the student finishes. */
+  var done = window.S1Progress.get().done;
+
+  var el = {
+    stars: document.getElementById('stars'),
+    starCnt: document.getElementById('starCnt'),
+    lvl: document.getElementById('lvlNum'),
+    xpFill: document.getElementById('xpFill'),
+    xpPct: document.getElementById('xpPct'),
+    xpCount: document.getElementById('xpCount'),
+    start: document.getElementById('startTag'),
+    toast: document.getElementById('toast')
+  };
+
+  var STAR_PATH = 'M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z';
+  var starEls = [];
+  (function buildStars(){
+    for(var i=0;i<7;i++){
+      var s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      s.setAttribute('viewBox','0 0 24 24');
+      var p = document.createElementNS('http://www.w3.org/2000/svg','path');
+      p.setAttribute('d', STAR_PATH);
+      s.setAttribute('aria-hidden','true');
+      s.appendChild(p);
+      el.stars.appendChild(s);
+      starEls.push(s);
+    }
+  })();
+
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+
+  function render(){
+    var count = STATIONS.filter(function(id){ return !!done[id]; }).length;
+
+    starEls.forEach(function(s,i){ s.classList.toggle('on', i < count); });
+    el.starCnt.textContent = ar(count) + ' / ' + ar(7);
+    el.lvl.textContent = String(1 + Math.min(3, Math.floor(count/2)));
+    el.xpFill.style.width = (count/7*100) + '%';
+    el.xpPct.textContent = ar(Math.round(count/7*100)) + '٪';
+    el.xpCount.textContent = ar(count) + ' من ' + ar(7);
+
+    Array.prototype.forEach.call(document.querySelectorAll('.stop'), function(btn){
+      btn.classList.toggle('done', !!done[btn.dataset.id]);
+      var name = btn.dataset.name;
+      btn.setAttribute('aria-label', name + (done[btn.dataset.id] ? ' — خلصتها' : ' — لسه'));
+    });
+
+    if(el.start){ el.start.style.display = done.vocabulary ? 'none' : 'inline-block'; }
+    if(examBtn){
+      examBtn.textContent = done.exam ? 'شوف نتيجتك' : 'ابدأ الامتحان';
+      document.querySelector('.exam').classList.toggle('is-done', !!done.exam);
+    }
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.toast.classList.remove('show'); }, 2800);
+  }
+
+  /* station pages that exist and are wired to this progress store */
+  var PAGES = { vocabulary:'vocabulary.html', grammar:'grammar.html', rewrite:'rewrite.html', translation:'translation.html', story:'story.html', writing:'writing.html', reading:'reading.html' };
+  function openStation(btn){
+    var id = btn.dataset.id, name = btn.dataset.name;
+    if(PAGES[id]){ location.href = PAGES[id]; return; }
+    /* station page not built yet: say so instead of a dead link */
+    toast('محطة ' + name + ' لسه بتتجهز — هتفتح قريب.');
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.stop'), function(btn){
+    btn.addEventListener('click', function(){ openStation(btn); });
+  });
+  var examBtn = document.getElementById('examBtn');
+  examBtn.addEventListener('click', function(){ location.href = 'exam.html'; });
+
+  /* the map redraws itself whenever a station page reports progress */
+  window.S1Progress.on(function(){ done = window.S1Progress.get().done; render(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
