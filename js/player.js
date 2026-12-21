@@ -242,7 +242,7 @@
         '<div class="h2ar">'+(done>=total? 'خلّصت المحطة' : 'المحطة لسه')+'</div></div>'+
         '<p>جاوبت '+ar(done)+' من '+ar(total)+' سؤال، و'+ar(ok)+' صح.</p>'+
         '<a href="index.html">'+(nx&&done>=total? 'كمّل للمحطة اللي بعدها':'ارجع للخريطة')+'</a>'+
-        (done>=total? '<div style="margin-top:10px"><a href="'+ (nx? nx+'.html':'index.html') +'" style="background:none;border:1px solid rgba(90,150,210,.4);color:#A9BED6">'+(nx? 'المحطة اللي بعدها ←':'الخريطة')+'</a></div>':'')+
+        (done>=total? '<div style="margin-top:10px"><a href="'+ (nx? nx+'.html':'index.html') +'" style="background:none;border:1px solid rgba(18,16,14,.4);color:#3B3630">'+(nx? 'المحطة اللي بعدها ←':'الخريطة')+'</a></div>':'')+
       '</div>';
     el.fill.style.width='100%';
     el.next.disabled = true;
