@@ -139,22 +139,22 @@
     el.bar.style.display = 'none'; el.nav.style.display = 'none';
     var rows = D.sections.map(function(s){
       return '<tr><td style="padding:6px 0;font-size:12px">'+esc(s.ar)+
-             '</td><td style="direction:ltr;text-align:left;color:#A3B8C8;font-size:10px;letter-spacing:.2px">'+esc(s.en)+
+             '</td><td style="direction:ltr;text-align:left;color:#8298B4;font-size:10px;letter-spacing:.2px">'+esc(s.en)+
              '</td><td style="width:44px;text-align:center;direction:ltr;font-variant-numeric:tabular-nums">'+ar(s.marks)+'</td></tr>';
     }).join('');
     el.stage.innerHTML =
       '<div class="finish" style="text-align:right;padding:18px 14px">'+
         '<div class="head" style="padding:0 0 10px"><div class="k">FINAL EXAM · TERM 1</div>'+
-        '<div class="hrow wrap"><h1 style="font-family:inherit;font-weight:800;font-size:24px;line-height:1.25">Full Exam <em style="font-style:normal;color:#22D3EE">· 30 Marks</em></h1>'+
+        '<div class="hrow wrap"><h1 style="font-family:inherit;font-weight:800;font-size:24px;line-height:1.25">Full Exam <em style="font-style:normal;color:#38BDF8">· 30 Marks</em></h1>'+
         '<div class="h2ar">امتحان كامل ٣٠ درجة</div></div>'+
-        '<p style="font-size:11px;color:#A3B8C8;line-height:1.8;margin-top:8px">امتحان تجريبي على شكل ورقة ٢٠٢٧: ٨ مفردات وتراكيب، ٧ قراءة، ٤ ترجمة، ٣ قصة، ٨ كتابة. الوقت '+ar(MIN)+' دقيقة، والامتحان الحقيقي ساعتين ونص.</p></div>'+
+        '<p style="font-size:11px;color:#8298B4;line-height:1.8;margin-top:8px">امتحان تجريبي على شكل ورقة ٢٠٢٧: ٨ مفردات وتراكيب، ٧ قراءة، ٤ ترجمة، ٣ قصة، ٨ كتابة. الوقت '+ar(MIN)+' دقيقة، والامتحان الحقيقي ساعتين ونص.</p></div>'+
         '<table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:11.5px;margin:8px 0 4px">'+
-          '<tr style="color:#A3B8C8;font-size:9px"><th style="text-align:right;font-weight:700;padding-bottom:4px">القسم</th><th style="text-align:left;font-weight:700">SECTION</th><th style="width:44px;font-weight:700;text-align:center">درجة</th></tr>'+
+          '<tr style="color:#8298B4;font-size:9px"><th style="text-align:right;font-weight:700;padding-bottom:4px">القسم</th><th style="text-align:left;font-weight:700">SECTION</th><th style="width:44px;font-weight:700;text-align:center">درجة</th></tr>'+
           rows +
-          '<tr style="border-top:1px solid rgba(34,211,238,.3);font-weight:800;color:#22D3EE"><td style="padding-top:7px">المجموع</td><td style="direction:ltr;text-align:left">TOTAL</td><td style="text-align:center;direction:ltr">'+ar(totalMarks)+'</td></tr>'+
+          '<tr style="border-top:1px solid rgba(90,150,210,.3);font-weight:800;color:#38BDF8"><td style="padding-top:7px">المجموع</td><td style="direction:ltr;text-align:left">TOTAL</td><td style="text-align:center;direction:ltr">'+ar(totalMarks)+'</td></tr>'+
         '</table>'+
-        '<p style="font-size:10.5px;color:#A3B8C8;line-height:1.8;margin-top:12px">الـ٨+٧ اختيارات بيتصححوا لوحدهم. الترجمة والقصة والكتابة بتظهرلك الإجابة النموذجية بعد التسليم وتحسب درجتها بنفسك.</p>'+
-        '<button id="go" style="margin-top:16px;width:100%;padding:14px;border-radius:14px;border:0;font-weight:800;font-size:13px;color:#0B1220;background:linear-gradient(135deg,#FF2E88,#FF6FB0)">ابدأ الامتحان</button>'+
+        '<p style="font-size:10.5px;color:#8298B4;line-height:1.8;margin-top:12px">الـ٨+٧ اختيارات بيتصححوا لوحدهم. الترجمة والقصة والكتابة بتظهرلك الإجابة النموذجية بعد التسليم وتحسب درجتها بنفسك.</p>'+
+        '<button id="go" style="margin-top:16px;width:100%;padding:14px;border-radius:14px;border:0;font-weight:800;font-size:13px;color:#08131A;background:linear-gradient(135deg,#FB7185,#FF9A7A)">ابدأ الامتحان</button>'+
       '</div>';
     document.getElementById('go').addEventListener('click', start);
   }
@@ -214,13 +214,13 @@
         for(var m=0; m<=u.marks; m++){
           var on = (st.self[u.n]||0)===m;
           html += '<button data-n="'+u.n+'" data-m="'+m+'" style="flex:1;padding:8px;border-radius:9px;font-size:11px;font-weight:700;'+
-                  (on? 'border:1px solid #3BFF9E;background:rgba(59,255,158,.15);color:#8CFFC9':'border:1px solid rgba(34,211,238,.3);background:rgba(255,255,255,.04);color:#C6D6E2')+'">'+ar(m)+'</button>';
+                  (on? 'border:1px solid #34D399;background:rgba(52,211,153,.15);color:#8BEBC0':'border:1px solid rgba(90,150,210,.3);background:rgba(255,255,255,.04);color:#A9BED6')+'">'+ar(m)+'</button>';
         }
         html += '</div><div class="hint">درجتك في السؤال ده؟</div>';
       }
       html += '</div>';
     });
-    html += '<div style="text-align:center;margin:18px 0 6px"><a href="index.html" style="display:inline-block;padding:12px 22px;border-radius:12px;text-decoration:none;background:linear-gradient(135deg,#FF2E88,#FF6FB0);color:#0B1220;font-weight:800;font-size:12.5px">ارجع للخريطة</a></div>';
+    html += '<div style="text-align:center;margin:18px 0 6px"><a href="index.html" style="display:inline-block;padding:12px 22px;border-radius:12px;text-decoration:none;background:linear-gradient(135deg,#FB7185,#FF9A7A);color:#08131A;font-weight:800;font-size:12.5px">ارجع للخريطة</a></div>';
 
     el.stage.innerHTML = html;
     Array.prototype.forEach.call(el.stage.querySelectorAll('[data-m]'), function(b){
