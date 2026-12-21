@@ -147,3 +147,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   line-height:1.5;transition:opacity .2s,transform .2s;z-index:40}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- his name in the header ---------- */
+.sig{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:14.5px;
+  color:#FFE9B0;text-align:center;padding:11px 14px 0;letter-spacing:.2px;text-shadow:0 0 18px rgba(255,201,60,.25)}
+.reflink{display:flex;align-items:center;gap:8px;margin:10px 14px 0;padding:9px 12px;border-radius:11px;
+  border:1px solid rgba(255,201,60,.4);background:rgba(255,201,60,.09);color:#FFE9B0;
+  font-size:11.5px;font-weight:700;text-decoration:none}
+.reflink svg{width:13px;height:13px;flex:0 0 13px;fill:none;stroke:#FFE9B0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.reflink i{font-style:normal;margin-inline-start:auto;font-size:9.5px;color:#B79F63}

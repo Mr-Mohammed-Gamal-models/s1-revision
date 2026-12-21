@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08081C">
+<title>كلمات المنهج — Mr. Mohammed Gamal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08081C; --cyan:#2BE8E0; --pink:#FF4FA3; --lime:#C6FF4F; --gold:#FFC93C;
+    --txt:#EDF0FF; --mut:#8B90B8; --line:rgba(120,130,220,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:'Noto Sans Arabic','Cairo','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased; min-height:100vh;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(120,140,255,.07) 0 1px,transparent 1px 34px),
+      repeating-linear-gradient(90deg,rgba(120,140,255,.07) 0 1px,transparent 1px 34px),
+      radial-gradient(circle at 80% 6%,rgba(255,79,163,.20),transparent 42%),
+      radial-gradient(circle at 10% 45%,rgba(43,232,224,.15),transparent 40%);
+    background-attachment:fixed;
+  }
+  .app{max-width:390px;margin:0 auto;padding-bottom:34px}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  .bar{display:flex;align-items:center;gap:10px;padding:12px 14px 0}
+  .back{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;
+    font-size:15px;color:#C9CEEF;background:rgba(255,255,255,.03)}
+  .bar .ttl b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+  .bar .ttl span{display:block;font-size:8.5px;letter-spacing:1.6px;color:var(--cyan);font-weight:700;margin-top:2px}
+  .bar .cnt{display:none}
+
+  .name{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
+    font-size:15px;color:#FFE9B0;text-align:center;letter-spacing:.2px;padding:10px 14px 0}
+
+  .srch{padding:12px 14px 0;position:sticky;top:0;z-index:5;
+    background:linear-gradient(180deg,#08081C 62%,rgba(8,8,28,.86));backdrop-filter:blur(6px)}
+  .srch .box{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;
+    padding:9px 12px;background:rgba(255,255,255,.04)}
+  .srch svg{width:14px;height:14px;fill:none;stroke:#8B90B8;stroke-width:2}
+  .srch input{flex:1;background:none;border:0;outline:none;color:var(--txt);font:inherit;font-size:13px}
+  .srch input::placeholder{color:#6E739B}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 11px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font-size:11px;font-weight:700;padding:7px 12px;border-radius:99px;
+    border:1px solid var(--line);color:#B9BFE2;background:rgba(255,255,255,.03);white-space:nowrap}
+  .chip.on{background:rgba(43,232,224,.16);border-color:rgba(43,232,224,.6);color:#9DF6F2}
+
+  .wrap{padding:0 14px}
+  .unit{margin-top:18px}
+  .unit h2{font-family:'Noto Kufi Arabic',sans-serif;font-size:15px;font-weight:800;display:flex;align-items:baseline;gap:8px}
+  .unit h2 span{font-size:8.5px;letter-spacing:1.8px;color:var(--cyan);font-weight:700}
+  .unit h2 em{margin-inline-start:auto;font-style:normal;font-size:9.5px;color:var(--mut)}
+  .rows{margin-top:9px;border:1px solid rgba(120,130,220,.22);border-radius:14px;overflow:hidden}
+  .row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid rgba(120,130,220,.16)}
+  .row:first-child{border-top:0}
+  .row:nth-child(odd){background:rgba(255,255,255,.022)}
+  .row .en{font-size:13px;font-weight:600;direction:ltr;text-align:left;flex:0 0 46%;line-height:1.3}
+  .row .en i{font-style:normal;font-size:8.5px;color:#7C82AC;margin-inline-start:4px;letter-spacing:.4px}
+  .row .ar{font-size:12.5px;color:#D8DCFF;flex:1;line-height:1.45}
+  .empty{text-align:center;color:var(--mut);font-size:12px;padding:34px 10px;display:none}
+
+  .go{display:flex;gap:10px;padding:22px 14px 0}
+  .go a{flex:1;text-align:center;padding:12px;border-radius:12px;font-size:12px;font-weight:800;
+    border:1px solid rgba(198,255,79,.45);background:rgba(198,255,79,.12);color:#E7FFB8}
+  .go a.alt{border-color:var(--line);background:rgba(255,255,255,.04);color:#C9CEEF}
+  footer{text-align:center;padding:22px 14px 0;font-size:9px;letter-spacing:1.6px;color:#5D6290}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="name">Mr. Mohammed Gamal</div>
+  <header class="bar">
+    <a class="back" href="index.html" aria-label="رجوع للخريطة">→</a>
+    <div class="ttl"><b>كلمات المنهج</b><span>UNITS 1 – 6 · ٢٥١ كلمة</span></div>
+    <div class="cnt"></div>
+  </header>
+
+  <div class="srch">
+    <div class="box">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input id="q" type="search" placeholder="دوّر على كلمة عربي أو إنجليزي…" autocomplete="off">
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-u="0">كل الوحدات</button>
+      <button class="chip" data-u="1">الوحدة ١</button>
+      <button class="chip" data-u="2">الوحدة ٢</button>
+      <button class="chip" data-u="3">الوحدة ٣</button>
+      <button class="chip" data-u="4">الوحدة ٤</button>
+      <button class="chip" data-u="5">الوحدة ٥</button>
+      <button class="chip" data-u="6">الوحدة ٦</button>
+    </div>
+  </div>
+  <div class="wrap" id="list">
+    <section class="unit" data-u="1">
+      <h2>الوحدة ١ <span>UNIT 1</span><em>٤٥ كلمة</em></h2>
+      <div class="rows">
+        <div class="row" data-s="heritage تراث"><div class="en">heritage<i>n</i></div><div class="ar">تراث</div></div>
+        <div class="row" data-s="merchant تاجر"><div class="en">merchant<i>n</i></div><div class="ar">تاجر</div></div>
+        <div class="row" data-s="trade تجارة / يتاجر"><div class="en">trade<i>n/v</i></div><div class="ar">تجارة / يتاجر</div></div>
+        <div class="row" data-s="monuments آثار / معالم"><div class="en">monuments<i>n</i></div><div class="ar">آثار / معالم</div></div>
+        <div class="row" data-s="neighborhood حي / جوار"><div class="en">neighborhood<i>n</i></div><div class="ar">حي / جوار</div></div>
+        <div class="row" data-s="civilization حضارة"><div class="en">civilization<i>n</i></div><div class="ar">حضارة</div></div>
+        <div class="row" data-s="crossroads مفرق طرق"><div class="en">crossroads<i>n</i></div><div class="ar">مفرق طرق</div></div>
+        <div class="row" data-s="national identity الهوية القومية"><div class="en">national identity</div><div class="ar">الهوية القومية</div></div>
+        <div class="row" data-s="preserve يحفظ / يصون"><div class="en">preserve<i>v</i></div><div class="ar">يحفظ / يصون</div></div>
+        <div class="row" data-s="preservation حفاظ"><div class="en">preservation<i>n</i></div><div class="ar">حفاظ</div></div>
+        <div class="row" data-s="restore يرمم / يصلح / يصون"><div class="en">restore<i>v</i></div><div class="ar">يرمم / يصلح / يصون</div></div>
+        <div class="row" data-s="contribute يساهم"><div class="en">contribute<i>v</i></div><div class="ar">يساهم</div></div>
+        <div class="row" data-s="pride فخر"><div class="en">pride<i>n</i></div><div class="ar">فخر</div></div>
+        <div class="row" data-s="determination عزيمة / اصرار"><div class="en">determination<i>n</i></div><div class="ar">عزيمة / اصرار</div></div>
+        <div class="row" data-s="progress تقدم / يتقدم"><div class="en">progress<i>n/v</i></div><div class="ar">تقدم / يتقدم</div></div>
+        <div class="row" data-s="privilege ميزة / شرف"><div class="en">privilege<i>n</i></div><div class="ar">ميزة / شرف</div></div>
+        <div class="row" data-s="sacrifice تضحية / يضحي"><div class="en">sacrifice<i>n/v</i></div><div class="ar">تضحية / يضحي</div></div>
+        <div class="row" data-s="legacy إرث / ميراث"><div class="en">legacy<i>n</i></div><div class="ar">إرث / ميراث</div></div>
+        <div class="row" data-s="inspire يلهم"><div class="en">inspire<i>v</i></div><div class="ar">يلهم</div></div>
+        <div class="row" data-s="inspiration إلهام / وحي"><div class="en">inspiration<i>n</i></div><div class="ar">إلهام / وحي</div></div>
+        <div class="row" data-s="honor يكرم / شرف"><div class="en">honor<i>v/n</i></div><div class="ar">يكرم / شرف</div></div>
+        <div class="row" data-s="inherit يرث"><div class="en">inherit<i>v</i></div><div class="ar">يرث</div></div>
+        <div class="row" data-s="communication تواصل"><div class="en">communication<i>n</i></div><div class="ar">تواصل</div></div>
+        <div class="row" data-s="vision رؤية"><div class="en">vision<i>n</i></div><div class="ar">رؤية</div></div>
+        <div class="row" data-s="strength قوة"><div class="en">strength<i>n</i></div><div class="ar">قوة</div></div>
+        <div class="row" data-s="mighty قوي / ضخم"><div class="en">mighty<i>adj</i></div><div class="ar">قوي / ضخم</div></div>
+        <div class="row" data-s="admire يعجب بـ"><div class="en">admire<i>v</i></div><div class="ar">يعجب بـ</div></div>
+        <div class="row" data-s="admiration اعجاب"><div class="en">admiration<i>n</i></div><div class="ar">اعجاب</div></div>
+        <div class="row" data-s="value قيمة / يقيم"><div class="en">value<i>n/v</i></div><div class="ar">قيمة / يقيم</div></div>
+        <div class="row" data-s="valuable قيم / ذو قيمة"><div class="en">valuable<i>adj</i></div><div class="ar">قيم / ذو قيمة</div></div>
+        <div class="row" data-s="advance تقدم / يتقدم"><div class="en">advance<i>n/v</i></div><div class="ar">تقدم / يتقدم</div></div>
+        <div class="row" data-s="achievement انجاز"><div class="en">achievement<i>n</i></div><div class="ar">انجاز</div></div>
+        <div class="row" data-s="convenient ملائم / مناسب"><div class="en">convenient<i>adj</i></div><div class="ar">ملائم / مناسب</div></div>
+        <div class="row" data-s="wisdom حكمة"><div class="en">wisdom<i>n</i></div><div class="ar">حكمة</div></div>
+        <div class="row" data-s="magnificent رائع"><div class="en">magnificent<i>adj</i></div><div class="ar">رائع</div></div>
+        <div class="row" data-s="leading رائد / بارز"><div class="en">leading<i>adj</i></div><div class="ar">رائد / بارز</div></div>
+        <div class="row" data-s="embrace يحتضن / يتقبل"><div class="en">embrace<i>v</i></div><div class="ar">يحتضن / يتقبل</div></div>
+        <div class="row" data-s="construction بناء"><div class="en">construction<i>n</i></div><div class="ar">بناء</div></div>
+        <div class="row" data-s="responsibility مسئولية"><div class="en">responsibility<i>n</i></div><div class="ar">مسئولية</div></div>
+        <div class="row" data-s="ancestor سلف / جد"><div class="en">ancestor<i>n</i></div><div class="ar">سلف / جد</div></div>
+        <div class="row" data-s="attraction جذب / معلم جذاب"><div class="en">attraction<i>n</i></div><div class="ar">جذب / معلم جذاب</div></div>
+        <div class="row" data-s="harmony انسجام / تناغم"><div class="en">harmony<i>n</i></div><div class="ar">انسجام / تناغم</div></div>
+        <div class="row" data-s="greatness عظمة"><div class="en">greatness<i>n</i></div><div class="ar">عظمة</div></div>
+        <div class="row" data-s="awareness وعي / ادراك"><div class="en">awareness<i>n</i></div><div class="ar">وعي / ادراك</div></div>
+        <div class="row" data-s="challenge تحدى / يتحدى"><div class="en">challenge<i>v/n</i></div><div class="ar">تحدى / يتحدى</div></div>
+      </div>
+    </section>
+    <section class="unit" data-u="2">
+      <h2>الوحدة ٢ <span>UNIT 2</span><em>٤٥ كلمة</em></h2>
+      <div class="rows">
+        <div class="row" data-s="fade يتلاشى / يبهت / يختفي تدريجيا"><div class="en">fade<i>v</i></div><div class="ar">يتلاشى / يبهت / يختفي تدريجيا</div></div>
+        <div class="row" data-s="irresistible لا يقاوم"><div class="en">irresistible<i>adj</i></div><div class="ar">لا يقاوم</div></div>
+        <div class="row" data-s="community مجتمع"><div class="en">community<i>n</i></div><div class="ar">مجتمع</div></div>
+        <div class="row" data-s="isolate يعزل"><div class="en">isolate<i>v</i></div><div class="ar">يعزل</div></div>
+        <div class="row" data-s="isolated منعزل"><div class="en">isolated<i>adj</i></div><div class="ar">منعزل</div></div>
+        <div class="row" data-s="overwhelm يرهق / يشغل"><div class="en">overwhelm<i>v</i></div><div class="ar">يرهق / يشغل</div></div>
+        <div class="row" data-s="overwhelmed مرهق / مثقل / مقهور"><div class="en">overwhelmed<i>adj</i></div><div class="ar">مرهق / مثقل / مقهور</div></div>
+        <div class="row" data-s="optimism التفاؤل"><div class="en">optimism<i>n</i></div><div class="ar">التفاؤل</div></div>
+        <div class="row" data-s="slip ينزلق / يتدهور"><div class="en">slip<i>v</i></div><div class="ar">ينزلق / يتدهور</div></div>
+        <div class="row" data-s="light up يضيء / يبتهج"><div class="en">light up<i>v</i></div><div class="ar">يضيء / يبتهج</div></div>
+        <div class="row" data-s="transform يتغير"><div class="en">transform<i>v</i></div><div class="ar">يتغير</div></div>
+        <div class="row" data-s="volunteer متطوع / يتطوع"><div class="en">volunteer<i>n/v</i></div><div class="ar">متطوع / يتطوع</div></div>
+        <div class="row" data-s="teamwork عمل جماعي"><div class="en">teamwork<i>n</i></div><div class="ar">عمل جماعي</div></div>
+        <div class="row" data-s="confidence ثقة"><div class="en">confidence<i>n</i></div><div class="ar">ثقة</div></div>
+        <div class="row" data-s="sapling شتلة"><div class="en">sapling<i>n</i></div><div class="ar">شتلة</div></div>
+        <div class="row" data-s="stare يحدق"><div class="en">stare<i>v</i></div><div class="ar">يحدق</div></div>
+        <div class="row" data-s="kindness طيبة / عطف"><div class="en">kindness<i>n</i></div><div class="ar">طيبة / عطف</div></div>
+        <div class="row" data-s="require يتطلب"><div class="en">require<i>v</i></div><div class="ar">يتطلب</div></div>
+        <div class="row" data-s="mood مزاج"><div class="en">mood<i>n</i></div><div class="ar">مزاج</div></div>
+        <div class="row" data-s="mirror her mood يعكس حالتها المزاجية"><div class="en">mirror her mood</div><div class="ar">يعكس حالتها المزاجية</div></div>
+        <div class="row" data-s="support دعم / يدعم"><div class="en">support<i>v/n</i></div><div class="ar">دعم / يدعم</div></div>
+        <div class="row" data-s="campaign حملة"><div class="en">campaign<i>n</i></div><div class="ar">حملة</div></div>
+        <div class="row" data-s="rescue انقاذ / ينقذ"><div class="en">rescue<i>n/v</i></div><div class="ar">انقاذ / ينقذ</div></div>
+        <div class="row" data-s="obligation الزام / واجب"><div class="en">obligation<i>n</i></div><div class="ar">الزام / واجب</div></div>
+        <div class="row" data-s="emergency طوارئ"><div class="en">emergency<i>n</i></div><div class="ar">طوارئ</div></div>
+        <div class="row" data-s="trust ثقة / يثق"><div class="en">trust<i>n/v</i></div><div class="ar">ثقة / يثق</div></div>
+        <div class="row" data-s="duty واجب"><div class="en">duty<i>n</i></div><div class="ar">واجب</div></div>
+        <div class="row" data-s="flood فيضان / يفيض"><div class="en">flood<i>n/v</i></div><div class="ar">فيضان / يفيض</div></div>
+        <div class="row" data-s="risk مخاطرة / يخاطر"><div class="en">risk<i>n/v</i></div><div class="ar">مخاطرة / يخاطر</div></div>
+        <div class="row" data-s="risky خطير"><div class="en">risky<i>adj</i></div><div class="ar">خطير</div></div>
+        <div class="row" data-s="leadership قيادة"><div class="en">leadership<i>n</i></div><div class="ar">قيادة</div></div>
+        <div class="row" data-s="serve يخدم / يقدم (طعام..)"><div class="en">serve<i>v</i></div><div class="ar">يخدم / يقدم (طعام..)</div></div>
+        <div class="row" data-s="value قيمة / يقيم"><div class="en">value<i>n/v</i></div><div class="ar">قيمة / يقيم</div></div>
+        <div class="row" data-s="reward مكافأة / يكافى"><div class="en">reward<i>n/v</i></div><div class="ar">مكافأة / يكافى</div></div>
+        <div class="row" data-s="visible مرئي"><div class="en">visible<i>adj</i></div><div class="ar">مرئي</div></div>
+        <div class="row" data-s="recycling اعادة التدوير"><div class="en">recycling<i>n</i></div><div class="ar">اعادة التدوير</div></div>
+        <div class="row" data-s="protect يحمي"><div class="en">protect<i>v</i></div><div class="ar">يحمي</div></div>
+        <div class="row" data-s="truth حقيقة"><div class="en">truth<i>n</i></div><div class="ar">حقيقة</div></div>
+        <div class="row" data-s="mirror مرآه / يعكس"><div class="en">mirror<i>n/v</i></div><div class="ar">مرآه / يعكس</div></div>
+        <div class="row" data-s="cooperate يتعاون"><div class="en">cooperate<i>v</i></div><div class="ar">يتعاون</div></div>
+        <div class="row" data-s="cooperation تعاون"><div class="en">cooperation<i>n</i></div><div class="ar">تعاون</div></div>
+        <div class="row" data-s="wrap يلف / يغلف"><div class="en">wrap<i>v</i></div><div class="ar">يلف / يغلف</div></div>
+        <div class="row" data-s="grade درجة / صنف / يقيم"><div class="en">grade<i>n/v</i></div><div class="ar">درجة / صنف / يقيم</div></div>
+        <div class="row" data-s="personal شخصي"><div class="en">personal<i>adj</i></div><div class="ar">شخصي</div></div>
+        <div class="row" data-s="stressed متوتر / واقع تحت ضغط"><div class="en">stressed<i>adj</i></div><div class="ar">متوتر / واقع تحت ضغط</div></div>
+      </div>
+    </section>
+    <section class="unit" data-u="3">
+      <h2>الوحدة ٣ <span>UNIT 3</span><em>٤٥ كلمة</em></h2>
+      <div class="rows">
+        <div class="row" data-s="be caught in a trap يقع في فخ"><div class="en">be caught in a trap</div><div class="ar">يقع في فخ</div></div>
+        <div class="row" data-s="trust but verify ثق ولكن تأكد"><div class="en">trust but verify</div><div class="ar">ثق ولكن تأكد</div></div>
+        <div class="row" data-s="wolf in sheep&#x27;s clothing ذئب في ثياب حمل"><div class="en">wolf in sheep&#x27;s clothing</div><div class="ar">ذئب في ثياب حمل</div></div>
+        <div class="row" data-s="too good to be true جيد بشكل غير معقول"><div class="en">too good to be true</div><div class="ar">جيد بشكل غير معقول</div></div>
+        <div class="row" data-s="exploit يستغل / يستفيد من"><div class="en">exploit<i>v</i></div><div class="ar">يستغل / يستفيد من</div></div>
+        <div class="row" data-s="exploitation استغلال"><div class="en">exploitation<i>n</i></div><div class="ar">استغلال</div></div>
+        <div class="row" data-s="supportively بطريقة داعمة"><div class="en">supportively<i>adv</i></div><div class="ar">بطريقة داعمة</div></div>
+        <div class="row" data-s="verify يتحقق من / يؤكد صحة"><div class="en">verify<i>v</i></div><div class="ar">يتحقق من / يؤكد صحة</div></div>
+        <div class="row" data-s="scam احتيال / يحتال علي"><div class="en">scam<i>v/n</i></div><div class="ar">احتيال / يحتال علي</div></div>
+        <div class="row" data-s="betray يخون"><div class="en">betray<i>v</i></div><div class="ar">يخون</div></div>
+        <div class="row" data-s="favor معروف / مصلحة"><div class="en">favor<i>n</i></div><div class="ar">معروف / مصلحة</div></div>
+        <div class="row" data-s="deceive يخدع / يوهم"><div class="en">deceive<i>v</i></div><div class="ar">يخدع / يوهم</div></div>
+        <div class="row" data-s="clothing ملابس"><div class="en">clothing<i>n</i></div><div class="ar">ملابس</div></div>
+        <div class="row" data-s="tactics أساليب / تكتيكات"><div class="en">tactics<i>n</i></div><div class="ar">أساليب / تكتيكات</div></div>
+        <div class="row" data-s="pause يتوقف مؤقتا / وقفة"><div class="en">pause<i>n/v</i></div><div class="ar">يتوقف مؤقتا / وقفة</div></div>
+        <div class="row" data-s="reputation سمعة"><div class="en">reputation<i>n</i></div><div class="ar">سمعة</div></div>
+        <div class="row" data-s="rumor شائعة / خبر متداول"><div class="en">rumor<i>n</i></div><div class="ar">شائعة / خبر متداول</div></div>
+        <div class="row" data-s="guilty مذنب"><div class="en">guilty<i>adj</i></div><div class="ar">مذنب</div></div>
+        <div class="row" data-s="ruin خراب / دمار / يدمر"><div class="en">ruin<i>v/n</i></div><div class="ar">خراب / دمار / يدمر</div></div>
+        <div class="row" data-s="invisible غير مرئي / مخفي"><div class="en">invisible<i>adj</i></div><div class="ar">غير مرئي / مخفي</div></div>
+        <div class="row" data-s="patience صبر"><div class="en">patience<i>n</i></div><div class="ar">صبر</div></div>
+        <div class="row" data-s="reliable موثوق"><div class="en">reliable<i>adj</i></div><div class="ar">موثوق</div></div>
+        <div class="row" data-s="misinformation معلومات مضللة"><div class="en">misinformation<i>n</i></div><div class="ar">معلومات مضللة</div></div>
+        <div class="row" data-s="argument جدال / حجة"><div class="en">argument<i>n</i></div><div class="ar">جدال / حجة</div></div>
+        <div class="row" data-s="attack يهاجم / هجوم"><div class="en">attack<i>v/n</i></div><div class="ar">يهاجم / هجوم</div></div>
+        <div class="row" data-s="confused مشوش / مرتبك"><div class="en">confused<i>adj</i></div><div class="ar">مشوش / مرتبك</div></div>
+        <div class="row" data-s="sincerity الإخلاص / الصدق"><div class="en">sincerity<i>n</i></div><div class="ar">الإخلاص / الصدق</div></div>
+        <div class="row" data-s="role model قدوة / نموذج يحتذى به"><div class="en">role model<i>n</i></div><div class="ar">قدوة / نموذج يحتذى به</div></div>
+        <div class="row" data-s="openness الانفتاح / الصراحة"><div class="en">openness<i>n</i></div><div class="ar">الانفتاح / الصراحة</div></div>
+        <div class="row" data-s="perfection الكمال"><div class="en">perfection<i>n</i></div><div class="ar">الكمال</div></div>
+        <div class="row" data-s="pressure يضغط علي / ضغط"><div class="en">pressure<i>n/v</i></div><div class="ar">يضغط علي / ضغط</div></div>
+        <div class="row" data-s="inspiring ملهم / مسبب للالهام"><div class="en">inspiring<i>adj</i></div><div class="ar">ملهم / مسبب للالهام</div></div>
+        <div class="row" data-s="interaction تفاعل / تواصل"><div class="en">interaction<i>n</i></div><div class="ar">تفاعل / تواصل</div></div>
+        <div class="row" data-s="awareness وعي / ادراك"><div class="en">awareness<i>n</i></div><div class="ar">وعي / ادراك</div></div>
+        <div class="row" data-s="honest صادق / أمين"><div class="en">honest<i>adj</i></div><div class="ar">صادق / أمين</div></div>
+        <div class="row" data-s="put on يرتدي / يتظاهر"><div class="en">put on<i>v</i></div><div class="ar">يرتدي / يتظاهر</div></div>
+        <div class="row" data-s="creativity ابداع"><div class="en">creativity<i>n</i></div><div class="ar">ابداع</div></div>
+        <div class="row" data-s="boundary حد"><div class="en">boundary<i>n</i></div><div class="ar">حد</div></div>
+        <div class="row" data-s="defense الدفاع"><div class="en">defense<i>n</i></div><div class="ar">الدفاع</div></div>
+        <div class="row" data-s="owe يدين بـ / يكون مدينا بـ"><div class="en">owe<i>v</i></div><div class="ar">يدين بـ / يكون مدينا بـ</div></div>
+        <div class="row" data-s="victim ضحية"><div class="en">victim<i>n</i></div><div class="ar">ضحية</div></div>
+        <div class="row" data-s="hesitate يتردد"><div class="en">hesitate<i>v</i></div><div class="ar">يتردد</div></div>
+        <div class="row" data-s="confidential سري"><div class="en">confidential<i>adj</i></div><div class="ar">سري</div></div>
+        <div class="row" data-s="harmful ضار"><div class="en">harmful<i>adj</i></div><div class="ar">ضار</div></div>
+        <div class="row" data-s="violence عنف"><div class="en">violence<i>n</i></div><div class="ar">عنف</div></div>
+      </div>
+    </section>
+    <section class="unit" data-u="4">
+      <h2>الوحدة ٤ <span>UNIT 4</span><em>٣٩ كلمة</em></h2>
+      <div class="rows">
+        <div class="row" data-s="depletion استنزاف"><div class="en">depletion<i>n</i></div><div class="ar">استنزاف</div></div>
+        <div class="row" data-s="landfill مدفن نفايات"><div class="en">landfill<i>n</i></div><div class="ar">مدفن نفايات</div></div>
+        <div class="row" data-s="sustainable مستدام"><div class="en">sustainable<i>adj</i></div><div class="ar">مستدام</div></div>
+        <div class="row" data-s="initiative مبادرة"><div class="en">initiative<i>n</i></div><div class="ar">مبادرة</div></div>
+        <div class="row" data-s="renewable متجددة"><div class="en">renewable<i>adj</i></div><div class="ar">متجددة</div></div>
+        <div class="row" data-s="eco-friendly صديق للبيئة"><div class="en">eco-friendly<i>adj</i></div><div class="ar">صديق للبيئة</div></div>
+        <div class="row" data-s="concern قلق / اهتمام / يقلق"><div class="en">concern<i>n/v</i></div><div class="ar">قلق / اهتمام / يقلق</div></div>
+        <div class="row" data-s="swap يبدل / تبادل"><div class="en">swap<i>n/v</i></div><div class="ar">يبدل / تبادل</div></div>
+        <div class="row" data-s="waste يهدر / يضيع / مخلفات"><div class="en">waste<i>n/v</i></div><div class="ar">يهدر / يضيع / مخلفات</div></div>
+        <div class="row" data-s="overuse الإفراط في الاستخدام"><div class="en">overuse<i>n</i></div><div class="ar">الإفراط في الاستخدام</div></div>
+        <div class="row" data-s="misuse اساءة استخدام / يسيء الاستخدام"><div class="en">misuse</div><div class="ar">اساءة استخدام / يسيء الاستخدام</div></div>
+        <div class="row" data-s="reusing اعادة استخدام / يعيد استخدام"><div class="en">reusing</div><div class="ar">اعادة استخدام / يعيد استخدام</div></div>
+        <div class="row" data-s="reusable قابل لإعادة الاستخدام"><div class="en">reusable<i>adj</i></div><div class="ar">قابل لإعادة الاستخدام</div></div>
+        <div class="row" data-s="slogan شعار"><div class="en">slogan<i>n</i></div><div class="ar">شعار</div></div>
+        <div class="row" data-s="campaign حملة"><div class="en">campaign<i>n</i></div><div class="ar">حملة</div></div>
+        <div class="row" data-s="reduce يقلل"><div class="en">reduce<i>v</i></div><div class="ar">يقلل</div></div>
+        <div class="row" data-s="recycling اعادة تدوير"><div class="en">recycling<i>n</i></div><div class="ar">اعادة تدوير</div></div>
+        <div class="row" data-s="commitment التزام"><div class="en">commitment<i>n</i></div><div class="ar">التزام</div></div>
+        <div class="row" data-s="go green التحول لإسلوب حياة صديق للبيئة"><div class="en">go green</div><div class="ar">التحول لإسلوب حياة صديق للبيئة</div></div>
+        <div class="row" data-s="manufacture يصنع / صناعة"><div class="en">manufacture<i>n/v</i></div><div class="ar">يصنع / صناعة</div></div>
+        <div class="row" data-s="manufacturer صانع / منتج"><div class="en">manufacturer<i>n</i></div><div class="ar">صانع / منتج</div></div>
+        <div class="row" data-s="global warming الاحتباس الحراري"><div class="en">global warming<i>n</i></div><div class="ar">الاحتباس الحراري</div></div>
+        <div class="row" data-s="natural resources موارد طبيعية"><div class="en">natural resources</div><div class="ar">موارد طبيعية</div></div>
+        <div class="row" data-s="transform يحول"><div class="en">transform<i>v</i></div><div class="ar">يحول</div></div>
+        <div class="row" data-s="preserve يحفظ / يحافظ على"><div class="en">preserve<i>v</i></div><div class="ar">يحفظ / يحافظ على</div></div>
+        <div class="row" data-s="large-scale واسع النطاق"><div class="en">large-scale</div><div class="ar">واسع النطاق</div></div>
+        <div class="row" data-s="climate change تغير المناخ"><div class="en">climate change<i>n</i></div><div class="ar">تغير المناخ</div></div>
+        <div class="row" data-s="assembly اجتماع / طابور / جمعية"><div class="en">assembly<i>n</i></div><div class="ar">اجتماع / طابور / جمعية</div></div>
+        <div class="row" data-s="drip قطرة / يقطر"><div class="en">drip<i>n/v</i></div><div class="ar">قطرة / يقطر</div></div>
+        <div class="row" data-s="individual فرد / فردي"><div class="en">individual<i>n</i></div><div class="ar">فرد / فردي</div></div>
+        <div class="row" data-s="leak تسريب / يتسرب"><div class="en">leak<i>n/v</i></div><div class="ar">تسريب / يتسرب</div></div>
+        <div class="row" data-s="mission مهمة"><div class="en">mission<i>n</i></div><div class="ar">مهمة</div></div>
+        <div class="row" data-s="observations ملاحظات"><div class="en">observations<i>n</i></div><div class="ar">ملاحظات</div></div>
+        <div class="row" data-s="survey استطلاع / يجري مسحا"><div class="en">survey<i>n/v</i></div><div class="ar">استطلاع / يجري مسحا</div></div>
+        <div class="row" data-s="consideration تفكير / اعتبار"><div class="en">consideration<i>n</i></div><div class="ar">تفكير / اعتبار</div></div>
+        <div class="row" data-s="honored مشرف / فخور"><div class="en">honored<i>adj</i></div><div class="ar">مشرف / فخور</div></div>
+        <div class="row" data-s="unique فريد"><div class="en">unique<i>adj</i></div><div class="ar">فريد</div></div>
+        <div class="row" data-s="approach منهج / نهج / طريقة"><div class="en">approach<i>n</i></div><div class="ar">منهج / نهج / طريقة</div></div>
+        <div class="row" data-s="finding نتيجة / اكتشاف / استنتاج"><div class="en">finding<i>n</i></div><div class="ar">نتيجة / اكتشاف / استنتاج</div></div>
+      </div>
+    </section>
+    <section class="unit" data-u="5">
+      <h2>الوحدة ٥ <span>UNIT 5</span><em>٣٨ كلمة</em></h2>
+      <div class="rows">
+        <div class="row" data-s="tolerance تسامح"><div class="en">tolerance<i>n</i></div><div class="ar">تسامح</div></div>
+        <div class="row" data-s="fluent طليق / فصيح"><div class="en">fluent<i>adj</i></div><div class="ar">طليق / فصيح</div></div>
+        <div class="row" data-s="fluency طلاقة"><div class="en">fluency<i>n</i></div><div class="ar">طلاقة</div></div>
+        <div class="row" data-s="hesitate يتردد"><div class="en">hesitate<i>v</i></div><div class="ar">يتردد</div></div>
+        <div class="row" data-s="hesitation تردد"><div class="en">hesitation<i>n</i></div><div class="ar">تردد</div></div>
+        <div class="row" data-s="collaborate يتعاون"><div class="en">collaborate<i>v</i></div><div class="ar">يتعاون</div></div>
+        <div class="row" data-s="dedicate يكرس / يخصص"><div class="en">dedicate<i>v</i></div><div class="ar">يكرس / يخصص</div></div>
+        <div class="row" data-s="perspective وجهة نظر"><div class="en">perspective<i>n</i></div><div class="ar">وجهة نظر</div></div>
+        <div class="row" data-s="multicultural متعدد الثقافات"><div class="en">multicultural<i>adj</i></div><div class="ar">متعدد الثقافات</div></div>
+        <div class="row" data-s="multilingual متعدد اللغات"><div class="en">multilingual<i>adj</i></div><div class="ar">متعدد اللغات</div></div>
+        <div class="row" data-s="exchange يتبادل / تبادل"><div class="en">exchange<i>n/v</i></div><div class="ar">يتبادل / تبادل</div></div>
+        <div class="row" data-s="exchange program برنامج تبادل"><div class="en">exchange program</div><div class="ar">برنامج تبادل</div></div>
+        <div class="row" data-s="motivate يحفز"><div class="en">motivate<i>v</i></div><div class="ar">يحفز</div></div>
+        <div class="row" data-s="process عملية / يصنع"><div class="en">process<i>n/v</i></div><div class="ar">عملية / يصنع</div></div>
+        <div class="row" data-s="expand يتوسع"><div class="en">expand<i>v</i></div><div class="ar">يتوسع</div></div>
+        <div class="row" data-s="anxious قلق / متوتر"><div class="en">anxious<i>adj</i></div><div class="ar">قلق / متوتر</div></div>
+        <div class="row" data-s="complicated معقد"><div class="en">complicated<i>adj</i></div><div class="ar">معقد</div></div>
+        <div class="row" data-s="confident واثق"><div class="en">confident<i>adj</i></div><div class="ar">واثق</div></div>
+        <div class="row" data-s="enriching مثري / مفيد"><div class="en">enriching<i>adj</i></div><div class="ar">مثري / مفيد</div></div>
+        <div class="row" data-s="struggle يكافح"><div class="en">struggle<i>v</i></div><div class="ar">يكافح</div></div>
+        <div class="row" data-s="accidentally عن طريق الخطأ"><div class="en">accidentally<i>adv</i></div><div class="ar">عن طريق الخطأ</div></div>
+        <div class="row" data-s="embarrassed محرج"><div class="en">embarrassed<i>adj</i></div><div class="ar">محرج</div></div>
+        <div class="row" data-s="benefit فائدة"><div class="en">benefit<i>n</i></div><div class="ar">فائدة</div></div>
+        <div class="row" data-s="podcast بودكاست / برنامج صوتي"><div class="en">podcast<i>n</i></div><div class="ar">بودكاست / برنامج صوتي</div></div>
+        <div class="row" data-s="adjust يضبط / يتكيف"><div class="en">adjust<i>v</i></div><div class="ar">يضبط / يتكيف</div></div>
+        <div class="row" data-s="appreciate يقدر / يشكر"><div class="en">appreciate<i>v</i></div><div class="ar">يقدر / يشكر</div></div>
+        <div class="row" data-s="efforts جهود"><div class="en">efforts<i>n</i></div><div class="ar">جهود</div></div>
+        <div class="row" data-s="locals السكان المحليون"><div class="en">locals<i>n</i></div><div class="ar">السكان المحليون</div></div>
+        <div class="row" data-s="impatient غير صبور"><div class="en">impatient<i>adj</i></div><div class="ar">غير صبور</div></div>
+        <div class="row" data-s="phrase عبارة"><div class="en">phrase<i>n</i></div><div class="ar">عبارة</div></div>
+        <div class="row" data-s="target هدف"><div class="en">target<i>n</i></div><div class="ar">هدف</div></div>
+        <div class="row" data-s="application تطبيق"><div class="en">application<i>n</i></div><div class="ar">تطبيق</div></div>
+        <div class="row" data-s="native speakers متحدثون اصليون"><div class="en">native speakers</div><div class="ar">متحدثون اصليون</div></div>
+        <div class="row" data-s="effective فعال"><div class="en">effective<i>adj</i></div><div class="ar">فعال</div></div>
+        <div class="row" data-s="competition منافسة"><div class="en">competition<i>n</i></div><div class="ar">منافسة</div></div>
+        <div class="row" data-s="digital رقمي"><div class="en">digital<i>adj</i></div><div class="ar">رقمي</div></div>
+        <div class="row" data-s="interactive تفاعلي"><div class="en">interactive<i>adj</i></div><div class="ar">تفاعلي</div></div>
+        <div class="row" data-s="overwhelmed مرتبك / مرهق"><div class="en">overwhelmed<i>adj</i></div><div class="ar">مرتبك / مرهق</div></div>
+      </div>
+    </section>
+    <section class="unit" data-u="6">
+      <h2>الوحدة ٦ <span>UNIT 6</span><em>٣٩ كلمة</em></h2>
+      <div class="rows">
+        <div class="row" data-s="candidate متقدم لوظيفة / مرشح"><div class="en">candidate<i>n</i></div><div class="ar">متقدم لوظيفة / مرشح</div></div>
+        <div class="row" data-s="hunt يصطاد / يبحث عن"><div class="en">hunt<i>v</i></div><div class="ar">يصطاد / يبحث عن</div></div>
+        <div class="row" data-s="handle يتعامل / يدير"><div class="en">handle<i>v</i></div><div class="ar">يتعامل / يدير</div></div>
+        <div class="row" data-s="polish يصقل / يحسن / يلمع"><div class="en">polish<i>v</i></div><div class="ar">يصقل / يحسن / يلمع</div></div>
+        <div class="row" data-s="polished مصقول / محسن"><div class="en">polished<i>adj</i></div><div class="ar">مصقول / محسن</div></div>
+        <div class="row" data-s="attitude سلوك / توجّه"><div class="en">attitude<i>n</i></div><div class="ar">سلوك / توجّه</div></div>
+        <div class="row" data-s="generic عام / غير مخصص"><div class="en">generic<i>adj</i></div><div class="ar">عام / غير مخصص</div></div>
+        <div class="row" data-s="mentor مرشد / يوجه"><div class="en">mentor<i>n/v</i></div><div class="ar">مرشد / يوجه</div></div>
+        <div class="row" data-s="assessment تقييم / تقدير"><div class="en">assessment<i>n</i></div><div class="ar">تقييم / تقدير</div></div>
+        <div class="row" data-s="clear-headed صافي الذهن"><div class="en">clear-headed<i>adj</i></div><div class="ar">صافي الذهن</div></div>
+        <div class="row" data-s="expand يتوسع / يتمدد"><div class="en">expand<i>v</i></div><div class="ar">يتوسع / يتمدد</div></div>
+        <div class="row" data-s="serious harm ضرر خطير"><div class="en">serious harm<i>n</i></div><div class="ar">ضرر خطير</div></div>
+        <div class="row" data-s="trend اتجاه / موضة"><div class="en">trend<i>n</i></div><div class="ar">اتجاه / موضة</div></div>
+        <div class="row" data-s="description وصف"><div class="en">description<i>n</i></div><div class="ar">وصف</div></div>
+        <div class="row" data-s="association جمعية / رابطة"><div class="en">association<i>n</i></div><div class="ar">جمعية / رابطة</div></div>
+        <div class="row" data-s="approach يقترب / طريقة / منهج"><div class="en">approach<i>n/v</i></div><div class="ar">يقترب / طريقة / منهج</div></div>
+        <div class="row" data-s="resume سيرة ذاتية / يستأنف"><div class="en">resume<i>n/v</i></div><div class="ar">سيرة ذاتية / يستأنف</div></div>
+        <div class="row" data-s="ground أساس / نقطة بداية"><div class="en">ground<i>n/v</i></div><div class="ar">أساس / نقطة بداية</div></div>
+        <div class="row" data-s="common ground ارضية مشتركة"><div class="en">common ground</div><div class="ar">ارضية مشتركة</div></div>
+        <div class="row" data-s="implementing تنفيذ / تطبيق"><div class="en">implementing<i>n</i></div><div class="ar">تنفيذ / تطبيق</div></div>
+        <div class="row" data-s="silos فرق / اقسام منعزلة"><div class="en">silos<i>n</i></div><div class="ar">فرق / اقسام منعزلة</div></div>
+        <div class="row" data-s="impressive مبهر / رائع"><div class="en">impressive<i>adj</i></div><div class="ar">مبهر / رائع</div></div>
+        <div class="row" data-s="independently بشكل مستقل"><div class="en">independently<i>adv</i></div><div class="ar">بشكل مستقل</div></div>
+        <div class="row" data-s="stakeholders الاطراف المعنية"><div class="en">stakeholders<i>n</i></div><div class="ar">الاطراف المعنية</div></div>
+        <div class="row" data-s="check-ins اجتماعات سريعة"><div class="en">check-ins<i>n</i></div><div class="ar">اجتماعات سريعة</div></div>
+        <div class="row" data-s="innovative ابتكاري"><div class="en">innovative<i>adj</i></div><div class="ar">ابتكاري</div></div>
+        <div class="row" data-s="footprint بصمة / أثر"><div class="en">footprint<i>n</i></div><div class="ar">بصمة / أثر</div></div>
+        <div class="row" data-s="department قسم / إدارة"><div class="en">department<i>n</i></div><div class="ar">قسم / إدارة</div></div>
+        <div class="row" data-s="analysis تحليل"><div class="en">analysis<i>n</i></div><div class="ar">تحليل</div></div>
+        <div class="row" data-s="analyses تحليلات"><div class="en">analyses<i>n</i></div><div class="ar">تحليلات</div></div>
+        <div class="row" data-s="analytics التحليلات (البيانات الإحصائية)"><div class="en">analytics<i>n</i></div><div class="ar">التحليلات (البيانات الإحصائية)</div></div>
+        <div class="row" data-s="promotional ترويجي / دعائي"><div class="en">promotional<i>adj</i></div><div class="ar">ترويجي / دعائي</div></div>
+        <div class="row" data-s="practice ممارسة / تدريب"><div class="en">practice<i>n</i></div><div class="ar">ممارسة / تدريب</div></div>
+        <div class="row" data-s="career مهنة / مسيرة مهنية"><div class="en">career<i>n</i></div><div class="ar">مهنة / مسيرة مهنية</div></div>
+        <div class="row" data-s="qualities صفات / خصائص"><div class="en">qualities<i>n</i></div><div class="ar">صفات / خصائص</div></div>
+        <div class="row" data-s="internships تدريب عملي"><div class="en">internships<i>n</i></div><div class="ar">تدريب عملي</div></div>
+        <div class="row" data-s="coordinator منسق"><div class="en">coordinator<i>n</i></div><div class="ar">منسق</div></div>
+        <div class="row" data-s="campaign حملة (اعلانية / انتخابية)"><div class="en">campaign<i>n</i></div><div class="ar">حملة (اعلانية / انتخابية)</div></div>
+        <div class="row" data-s="record يسجل"><div class="en">record<i>v</i></div><div class="ar">يسجل</div></div>
+      </div>
+    </section>
+    <div class="empty" id="empty">مفيش كلمة بالاسم ده. جرّب كلمة تانية.</div>
+  </div>
+  <div class="go">
+    <a href="vocabulary.html">ابدأ تدريب الكلمات ←</a>
+    <a class="alt" href="index.html">الخريطة</a>
+  </div>
+  <footer>MR. MOHAMMED GAMAL · SECONDARY ONE</footer>
+</div>
+<script>
+(function(){
+  var q=document.getElementById('q'), chips=document.getElementById('chips'),
+      list=document.getElementById('list'), empty=document.getElementById('empty'),
+      unit=0;
+  function apply(){
+    var term=(q.value||'').trim().toLowerCase(), shown=0;
+    [].forEach.call(list.querySelectorAll('.unit'), function(sec){
+      var visible=0;
+      if(unit && +sec.dataset.u!==unit){ sec.style.display='none'; return; }
+      [].forEach.call(sec.querySelectorAll('.row'), function(r){
+        var ok=!term || r.dataset.s.indexOf(term)>-1;
+        r.style.display = ok? '' : 'none';
+        if(ok) visible++;
+      });
+      sec.style.display = visible? '' : 'none';
+      shown+=visible;
+    });
+    empty.style.display = shown? 'none':'block';
+  }
+  q.addEventListener('input', apply);
+  chips.addEventListener('click', function(e){
+    var b=e.target.closest('.chip'); if(!b) return;
+    [].forEach.call(chips.querySelectorAll('.chip'), function(c){ c.classList.remove('on'); });
+    b.classList.add('on'); unit=+b.dataset.u; apply();
+  });
+})();
+</script>
+</body>
+</html>
