@@ -196,8 +196,8 @@
           if(confirmBtn) confirmBtn.parentNode.style.display = chosen.length===2 ? 'flex':'none';
         } else {
           chosen=[k];
-          var ans = String(ANS[u.n]||'');
-          var ok = (k===ans);
+          var ansv = ANS[u.n];
+          var ok = Array.isArray(ansv) ? ansv.indexOf(k) > -1 : (k===String(ansv||''));
           mine[u.n] = {a:true, ok:ok, p:chosen};
           save(KEY_ANS, all);
           paint(u, chosen, ok);
