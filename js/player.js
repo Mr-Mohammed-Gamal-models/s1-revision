@@ -174,6 +174,18 @@
       rev.addEventListener('click', function(){
         var m = document.getElementById('model');
         document.getElementById('mtxt').textContent = ANS[u.n] || '—';
+        var exT = (window.S1EXPL || {})[ST] || {};
+        var whyT = exT[u.n];
+        var box = document.getElementById('model');
+        var oldBox = document.getElementById('whyT');
+        if(oldBox) oldBox.remove();
+        if(whyT){
+          var dT = document.createElement('div');
+          dT.id = 'whyT';
+          dT.style.cssText = 'margin-top:8px;padding-top:8px;border-top:1px dashed rgba(18,16,14,.25);font-size:11.5px;line-height:1.8;color:#3B3630;direction:rtl;text-align:right';
+          dT.textContent = whyT;
+          box.appendChild(dT);
+        }
         if(u.dir==='en2ar') document.getElementById('mtxt').className='ar';
         m.classList.add('show');
         document.getElementById('reveal').style.display='none';
