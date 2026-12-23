@@ -2,6 +2,11 @@
   'use strict';
   var D = (window.S1DATA || {}).exam;
   var ANS = (window.S1ANS || {}).exam || {};
+  var EX = (window.S1EXPL || {}).exam || {};
+  function whyBox(t){
+    if(!t) return '';
+    return '<div style="margin-top:9px;padding-top:9px;border-top:1px dashed rgba(18,16,14,.25);font-size:11.5px;line-height:1.85;color:#3B3630;direction:rtl;text-align:right">'+esc(t)+'</div>';
+  }
   var KEY = 's1-revision-exam-v1';
   var MIN = D.minutes || 60;
 
@@ -204,11 +209,11 @@
       if(u.o){
         var wantArr2 = Array.isArray(want)? want : [String(want)];
         var txt = wantArr2.map(function(k){ var i='abcde'.indexOf(k); return (i>-1&&u.o[i])? (k+') '+u.o[i]) : k; }).join('  ·  ');
-        html += '<div class="model show" style="margin-top:9px"><div class="lb">CORRECT ANSWER</div><p>'+esc(txt)+'</p></div>';
+        html += '<div class="model show" style="margin-top:9px"><div class="lb">CORRECT ANSWER</div><p>'+esc(txt)+'</p>'+((ok===false)? whyBox(EX[u.n]) : '')+'</div>';
         if(a.p && a.p.length) html += '<div class="hint">إجابتك: '+esc(a.p.join(' , '))+'</div>';
         else html += '<div class="hint">ما جاوبتش</div>';
       } else {
-        html += '<div class="model show" style="margin-top:9px"><div class="lb">MODEL ANSWER</div><p'+(u.dir==='en2ar'?' class="ar"':'')+'>'+esc(want||'').replace(/\n/g,'<br>')+'</p></div>';
+        html += '<div class="model show" style="margin-top:9px"><div class="lb">MODEL ANSWER</div><p'+(u.dir==='en2ar'?' class="ar"':'')+'>'+esc(want||'').replace(/\n/g,'<br>')+'</p>'+whyBox(EX[u.n])+'</div>';
         if(a.w) html += '<div class="hint" style="margin-top:8px">إجابتك: <span style="direction:ltr;display:inline-block;text-align:left">'+esc(a.w).replace(/\n/g,' ')+'</span></div>';
         html += '<div class="selfmark show" style="margin-top:9px;direction:ltr">';
         for(var m=0; m<=u.marks; m++){
