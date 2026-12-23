@@ -148,6 +148,15 @@
       }).join('   ·   ');
       fb.textContent = 'الإجابة الصح: ' + txt;
       fb.style.direction = 'rtl';
+      var ex = (window.S1EXPL || {})[ST] || {};
+      var why = ex[u.n];
+      if(why){
+        var d = document.createElement('div');
+        d.className = 'why';
+        d.style.cssText = 'margin-top:8px;padding-top:8px;border-top:1px dashed rgba(18,16,14,.25);font-size:11.5px;line-height:1.8;color:#3B3630;direction:rtl;text-align:right';
+        d.textContent = why;
+        fb.appendChild(d);
+      }
     }
   }
 
