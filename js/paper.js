@@ -10,6 +10,7 @@ window.S1PAPER = (function(){
   'use strict';
   var DATA = window.S1DATA || {}, ANS = window.S1ANS || {}, EX = window.S1EXPL || {};
   var SIG_KEY = 's1-revision-last-paper-v1';
+  var PASS_KEY = 's1-revision-last-passages-v1';
 
   function shuffle(a){
     a = a.slice();
@@ -137,7 +138,10 @@ window.S1PAPER = (function(){
       s.items.forEach(function(it){ it.n = ++n; ids.push(it.id); });
     });
 
-    return {minutes:60, sections:sections, sig:ids.join('|')};
+    var passIds = [];
+    ps.forEach(function(p){ if(p) passIds.push(p.id); });
+
+    return {minutes:60, sections:sections, sig:ids.join('|'), passages:passIds};
   }
 
   function pools(){
@@ -150,14 +154,30 @@ window.S1PAPER = (function(){
 
   function build(){
     var pool = pools();
-    var last = '';
-    try { last = localStorage.getItem(SIG_KEY) || ''; } catch(e){}
+    var last = '', lastPass = '';
+    try {
+      last = localStorage.getItem(SIG_KEY) || '';
+      lastPass = localStorage.getItem(PASS_KEY) || '';
+    } catch(e){}
+
+    // a retake should not repeat the reading passages of the previous paper
+    var prevPass = lastPass ? lastPass.split(',') : [];
+    var use = pool;
+    if(prevPass.length && pool.read.length - prevPass.length >= 2){
+      use = {};
+      for(var k in pool){ use[k] = pool[k]; }
+      use.read = pool.read.filter(function(p){ return prevPass.indexOf(p.id) === -1; });
+    }
+
     var paper = null, tries = 0;
     do {
-      paper = compose(pool);
+      paper = compose(use);
       tries++;
     } while (paper && paper.sig === last && tries < 6);
-    try { localStorage.setItem(SIG_KEY, paper.sig); } catch(e){}
+    try {
+      localStorage.setItem(SIG_KEY, paper.sig);
+      localStorage.setItem(PASS_KEY, (paper.passages || []).join(','));
+    } catch(e){}
     return paper;
   }
 
