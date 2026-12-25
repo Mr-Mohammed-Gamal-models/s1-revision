@@ -1,33 +1,51 @@
 (function(){
   'use strict';
-  var D = (window.S1DATA || {}).exam;
-  var ANS = (window.S1ANS || {}).exam || {};
-  var EX = (window.S1EXPL || {}).exam || {};
-  function whyBox(t){
-    if(!t) return '';
-    return '<div style="margin-top:9px;padding-top:9px;border-top:1px dashed rgba(18,16,14,.25);font-size:11.5px;line-height:1.85;color:#3B3630;direction:rtl;text-align:right">'+esc(t)+'</div>';
-  }
   var KEY = 's1-revision-exam-v1';
-  var MIN = D.minutes || 60;
-
+  var NAME_KEY = 's1-revision-name-v1';
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbwyuEGhNrFz7PuFVILlJcGFFuEYo_sLfN5asFd0AwU1Zb5JP3kc1un-961nI1Ykayvj/exec';
+  var SITE_NAME = 'Secondary 1 - Final Exam';
+  var MODEL_LABEL = 'الامتحان الشامل';
+  var MIN = 60;
+  var D, ANS, EX;
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
   function save(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
+  function studentName(){ try{ return localStorage.getItem(NAME_KEY) || ''; }catch(e){ return ''; } }
+  function setStudentName(v){ try{ localStorage.setItem(NAME_KEY, String(v||'')); }catch(e){} }
 
   var st = load() || {phase:'intro', endsAt:0, answers:{}, self:{}};
-  var units = [];
-  D.sections.forEach(function(sec){
-    sec.items.forEach(function(it){
-      units.push({n:it.n, sec:sec, kind:it.kind, q:it.q, o:it.o||null, dir:it.dir||'',
-                  marks:it.marks||1, guide:it.guide||null,
-                  pass: sec.passage? {title:sec.passage.title, text:sec.passage.text} : null});
+  if(window.S1PAPER){
+    if(!st.paper || !st.paper.sections){ st.paper = S1PAPER.build(); save(st); }
+    S1PAPER.apply(st.paper);
+  }
+
+  var units = [], total = 0, totalMarks = 0, idx = 0, passOpen = {};
+  function rebuild(){
+    D = (window.S1DATA || {}).exam || {sections:[], minutes:60};
+    ANS = (window.S1ANS || {}).exam || {};
+    EX = (window.S1EXPL || {}).exam || {};
+    MIN = D.minutes || 60;
+    units = [];
+    (D.sections || []).forEach(function(sec){
+      (sec.items || []).forEach(function(it){
+        units.push({n: it.n, sec: sec, kind: it.kind, q: it.q, o: it.o || null, dir: it.dir || '',
+                    marks: it.marks || 1, guide: it.guide || null,
+                    pass: it.passage ? {title: it.passage.title, text: it.passage.text}
+                          : (sec.passage ? {title: sec.passage.title, text: sec.passage.text} : null)});
+      });
     });
-  });
-  var total = units.length;
-  var totalMarks = D.sections.reduce(function(s,x){ return s + x.marks; }, 0);
-  var idx = 0;
-  var passOpen = {};
+    total = units.length;
+    totalMarks = (D.sections || []).reduce(function(s, x){ return s + x.marks; }, 0);
+    idx = 0; passOpen = {};
+  }
+  rebuild();
+
+  function whyBox(t){
+    if(!t) return '';
+    return '<div style="margin-top:9px;padding-top:9px;border-top:1px dashed rgba(18,16,14,.25);font-size:11.5px;line-height:1.85;color:#3B3630;direction:rtl;text-align:right">'+esc(t)+'</div>';
+  }
+
   var el = {
     stage: document.getElementById('stage'),
     bar: document.getElementById('examBar'),
@@ -58,7 +76,21 @@
   }
 
   function start(){
-    st = {phase:'run', endsAt: Date.now() + MIN*60000, answers:{}, self:{}};
+    var inp = document.getElementById('sname');
+    var nm = String((inp && inp.value) || studentName() || '').trim();
+    if(nm.length < 2){
+      var h = document.getElementById('namehint');
+      if(h) h.style.display = 'block';
+      if(inp){ try{ inp.focus(); }catch(e){} }
+      return;
+    }
+    setStudentName(nm);
+    var paper = window.S1PAPER ? S1PAPER.build() : st.paper;
+    if(window.S1PAPER) S1PAPER.apply(paper);
+    rebuild();
+    st = {phase:'run', endsAt: Date.now() + MIN*60000, answers:{}, self:{},
+          paper: paper, name: nm, send: '',
+          key: 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8)};
     save(st); render(); tick();
   }
 
@@ -159,14 +191,29 @@
           '<tr style="border-top:1px solid rgba(18,16,14,.3);font-weight:800;color:#1D6FD6"><td style="padding-top:7px">المجموع</td><td style="direction:ltr;text-align:left">TOTAL</td><td style="text-align:center;direction:ltr">'+ar(totalMarks)+'</td></tr>'+
         '</table>'+
         '<p style="font-size:10.5px;color:#5C574C;line-height:1.8;margin-top:12px">الـ٨+٧ اختيارات بيتصححوا لوحدهم. الترجمة والقصة والكتابة بتظهرلك الإجابة النموذجية بعد التسليم وتحسب درجتها بنفسك.</p>'+
+        '<div style="margin-top:16px">'+
+          '<label for="sname" style="display:block;font-size:11px;font-weight:800;color:#5C574C;margin-bottom:6px">اسمك (بيوصل لمستر محمد مع درجتك)</label>'+
+          '<input id="sname" type="text" autocomplete="name" placeholder="اكتب اسمك الثلاثي" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(18,16,14,.28);background:#FFFDF6;font-family:inherit;font-size:13px;font-weight:700;color:#2A2620;text-align:right">'+
+          '<div id="namehint" style="display:none;margin-top:6px;font-size:11px;font-weight:800;color:#B3261E">اكتب اسمك الأول عشان درجتك توصل لمستر محمد.</div>'+
+        '</div>'+
         '<button id="go" style="margin-top:16px;width:100%;padding:14px;border-radius:14px;border:0;font-weight:800;font-size:13px;color:#FFFFFF;background:linear-gradient(135deg,#E63946,#E63946)">ابدأ الامتحان</button>'+
       '</div>';
+    var nm0 = document.getElementById('sname');
+    if(nm0){
+      nm0.value = studentName();
+      nm0.addEventListener('input', function(){
+        setStudentName(this.value);
+        var h = document.getElementById('namehint');
+        if(h && String(this.value).trim().length >= 2) h.style.display = 'none';
+      });
+    }
     document.getElementById('go').addEventListener('click', start);
   }
 
   function submit(){
-    st.phase = 'done'; st.submittedAt = Date.now(); save(st);
+    st.phase = 'done'; st.submittedAt = Date.now(); st.send = ''; save(st);
     if(window.S1Progress && window.S1Progress.completeExam) window.S1Progress.completeExam();
+    sendResult();
     render();
   }
 
@@ -190,7 +237,12 @@
       '<div class="hrow mid"><h2>Exam Finished</h2>'+
       '<div class="h2ar">خلصت الامتحان</div></div>'+
       '<p>الاختيارات: '+ar(auto)+' من '+ar(autoMax)+' · الباقي بتحسبه بنفسك من الإجابات النموذجية تحت.</p>'+
-      '<p style="margin-top:6px">'+ar(pct)+'٪ من الدرجة الكاملة</p></div>';
+      '<p style="margin-top:6px">'+ar(pct)+'٪ من الدرجة الكاملة</p>'+
+      sendLine()+
+      '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center">'+
+        '<button id="certbtn" style="flex:1;min-width:150px;padding:12px 18px;border-radius:12px;border:0;font-family:inherit;font-weight:800;font-size:12.5px;color:#FFFFFF;background:linear-gradient(135deg,#C9A227,#A67C00)">🎖️ شوف الشهادة</button>'+
+        '<button id="retake" style="flex:1;min-width:150px;padding:12px 18px;border-radius:12px;border:1.5px solid rgba(18,16,14,.3);font-family:inherit;font-weight:800;font-size:12.5px;color:#2A2620;background:#FFFDF6">امتحان جديد بأسئلة تانية</button>'+
+      '</div></div>';
 
     html += '<div class="ptitle"><b>Model Answers</b><span>·</span>الإجابات النموذجية</div>';
     units.forEach(function(u){
@@ -228,9 +280,13 @@
     html += '<div style="text-align:center;margin:18px 0 6px"><a href="index.html" style="display:inline-block;padding:12px 22px;border-radius:12px;text-decoration:none;background:linear-gradient(135deg,#E63946,#E63946);color:#FFFFFF;font-weight:800;font-size:12.5px">ارجع للخريطة</a></div>';
 
     el.stage.innerHTML = html;
+    var cbtn = document.getElementById('certbtn');
+    if(cbtn) cbtn.addEventListener('click', showCert);
+    var rbtn = document.getElementById('retake');
+    if(rbtn) rbtn.addEventListener('click', retake);
     Array.prototype.forEach.call(el.stage.querySelectorAll('[data-m]'), function(b){
       b.addEventListener('click', function(){
-        st.self[b.dataset.n] = +b.dataset.m; save(st); render();
+        st.self[b.dataset.n] = +b.dataset.m; save(st); queueSend(); render();
       });
     });
   }
@@ -256,6 +312,115 @@
     el.sheet.classList.add('show');
   });
   document.getElementById('sheet').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
+
+  /* ---------- إرسال النتيجة لمستر محمد ---------- */
+  function postResult(payload){
+    if(!SHEET_URL) return Promise.resolve('nosheet');
+    payload.site = SITE_NAME;
+    return fetch(SHEET_URL, {method:'POST', mode:'cors', redirect:'follow',
+        headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)})
+      .then(function(r){
+        return r.text().then(function(t){
+          if(!r.ok) return 'rejected';
+          var j = null; try{ j = JSON.parse(t); }catch(e){}
+          if(j && typeof j === 'object'){ if(j.ok === false || j.error) return 'rejected'; return 'sent'; }
+          if(/<html|<body|script function not found/i.test(t || '')) return 'rejected';
+          return 'unclear';
+        });
+      }, function(){ return navigator.onLine === false ? 'offline' : 'unclear'; });
+  }
+
+  function scoreNow(){
+    var auto = 0, selfTotal = 0;
+    units.forEach(function(u){
+      var a = st.answers[u.n] || {};
+      if(u.o){
+        var want = ANS[u.n];
+        var wantArr = Array.isArray(want) ? want.slice().sort().join('') : String(want || '');
+        var got = (a.p || []).slice().sort().join('');
+        if(wantArr === got && got) auto += u.marks;
+      } else { selfTotal += (st.self[u.n] || 0); }
+    });
+    return auto + selfTotal;
+  }
+
+  var sendTimer = null;
+  function sendResult(){
+    var nm = String(st.name || studentName() || '').trim();
+    if(nm.length < 2) return;
+    var tot = scoreNow();
+    var payload = {name:nm, model:MODEL_LABEL, score:tot, out:totalMarks,
+                   percent: Math.round(tot / totalMarks * 1000) / 10,
+                   date: new Date().toISOString(), key: st.key || ''};
+    postResult(payload).then(function(res){
+      st.send = res; save(st);
+      if(st.phase === 'done') render();
+    });
+  }
+  function queueSend(){
+    if(sendTimer) clearTimeout(sendTimer);
+    sendTimer = setTimeout(sendResult, 1200);
+  }
+  function sendLine(){
+    if(!SHEET_URL) return '';
+    var s = st.send;
+    if(s === 'sent') return '<p style="margin-top:10px;color:#0E7A46;font-weight:800">تم إرسال اسمك ودرجتك لمستر محمد ✓</p>';
+    if(s === 'rejected' || s === 'unclear' || s === 'offline')
+      return '<p style="margin-top:10px;color:#B3261E;font-weight:800">النتيجة متسجلتش عند مستر محمد — <a href="#" id="resend" style="color:#B3261E">ابعت تاني</a></p>';
+    return '';
+  }
+
+  /* ---------- الشهادة (نفس تصميم باقي الصفوف) ---------- */
+  function bandMsg(p){
+    if(p >= 100) return 'No mistakes! Excellent work!';
+    if(p >= 90) return 'Excellent work!';
+    if(p >= 75) return 'Good job!';
+    if(p >= 50) return 'Well done, keep going!';
+    return 'Keep practising, you will get there!';
+  }
+  function fitCert(){
+    var el2 = document.getElementById('cert');
+    var box = document.getElementById('certbox');
+    if(!el2 || !box) return;
+    var vw = document.documentElement.clientWidth || window.innerWidth || 390;
+    var w = Math.min(vw - 24, 1123), k = w / 1123;
+    el2.style.transform = 'scale(' + k + ')';
+    box.style.width = (1123 * k) + 'px';
+    box.style.height = (794 * k) + 'px';
+  }
+  function showCert(){
+    var ov = document.getElementById('certov');
+    if(!ov) return;
+    var tot = scoreNow();
+    var p = Math.round(tot / totalMarks * 100);
+    document.getElementById('cname').textContent = String(st.name || studentName() || '').trim() || 'Student';
+    document.getElementById('cscore').textContent = 'Score: ' + tot + ' / ' + totalMarks + '  (' + p + '%)';
+    document.getElementById('ctmsg').textContent = bandMsg(p);
+    var d = new Date();
+    document.getElementById('cdate').textContent = 'Date: ' + d.getDate() + ' ' +
+      ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getFullYear();
+    ov.style.display = 'block';
+    fitCert();
+    setTimeout(fitCert, 250);
+    window.scrollTo(0, 0);
+  }
+
+  function retake(){
+    var paper = window.S1PAPER ? S1PAPER.build() : st.paper;
+    if(window.S1PAPER) S1PAPER.apply(paper);
+    rebuild();
+    st = {phase:'intro', endsAt:0, answers:{}, self:{}, paper:paper, name: studentName(), send:''};
+    save(st); render(); window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.id === 'resend'){ e.preventDefault(); st.send = ''; save(st); sendResult(); render(); }
+  });
+  window.addEventListener('resize', function(){
+    var ov = document.getElementById('certov');
+    if(!ov || ov.style.display !== 'block') return;
+    fitCert();
+  });
 
   if(st.phase === 'run'){ render(); tick(); }
   else render();
