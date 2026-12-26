@@ -123,7 +123,8 @@
       html += '<div class="opts">';
       u.o.forEach(function(t,i){
         var L='abcde'[i], sel = (a.p||[]).indexOf(L)>-1;
-        html += '<button class="opt'+(sel?' sel':'')+'" data-k="'+L+'"><i>'+L+'</i><span>'+esc(t)+'</span></button>';
+        var lk = (u.kind!=='double' && (a.p||[]).length>0) || (u.kind==='double' && (a.p||[]).length>=2);
+        html += '<button class="opt'+(sel?' sel':'')+'" data-k="'+L+'"'+(lk?' disabled':'')+'><i>'+L+'</i><span>'+esc(t)+'</span></button>';
       });
       html += '</div>';
     } else {
@@ -163,9 +164,13 @@
         var cur = st.answers[u.n] || {p:[]};
         cur.p = cur.p || [];
         if(u.kind==='double'){
+          if(cur.p.length>=2) return;
           var i = cur.p.indexOf(k);
-          if(i>-1) cur.p.splice(i,1); else if(cur.p.length<2) cur.p.push(k);
-        } else { cur.p = [k]; }
+          if(i>-1) cur.p.splice(i,1); else cur.p.push(k);
+        } else {
+          if(cur.p.length>0) return;
+          cur.p = [k];
+        }
         st.answers[u.n] = cur; save(st);
         render();
       });
